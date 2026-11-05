@@ -485,3 +485,28 @@ Measure missing-evidence failures, option-set sensitivity, critical accepted err
 Shruti stays ASR first: Zero unseen-audio evaluation -> fixed bounded Tiny -> profiling/INT8 -> optional selective repair. TTS/full-duplex/general decisions must not block it. Document-VLM and complementary CPU-reader controls may proceed in parallel; no universal model or complete OCR stack blocks all VLM work.
 
 Documentation only: no execution, migration, model selection, benchmark, artifact approval or training.
+
+## 2026-11-05 Research Decision Note: Blueprint, Corrections and Pending Ownership Amendment
+
+Blueprint: [aKriti · Vinti · Shruti blueprint](akriti-vinti-shruti-blueprint-2026-11.md). Evidence is local in `LOCAL_DOCS/claude-finalization-2026-11-01/evidence/`. Everything here is a planning or research entry, not an implemented feature.
+
+**Shared pattern adopted for planning:** cheap proposer → small exact verifier → expensive model only on failures → every decision logged with a stated error rate.
+
+**aKriti:**
+- Reproducibility means *same verdict on a published claim* (text + integer boxes + canonical reading order, checked by a pinned integer verifier on a pinned raster). It does **not** mean identical extraction across machines. The verifier is never tiered by device.
+- Recognition of clean printed Hindi is not the gap. The gap is the evidence layer: a court-scan benchmark, risk-controlled acceptance, legacy fonts, cross-machine verdicts, ODF provenance.
+- First experiment: measure the Hindi tokenizer tax of candidate proposers.
+
+**Vinti:**
+- Reframed from ledger-first to **verifiable, balanced case allocation**: uniform-marginal balanced lottery, logged assignment probabilities, conformal survival effort tiers, martingale audits, integer scorecard.
+- The Corda-notary and Fabric/NBF-first posture (spec §17–18) is superseded by per-court RFC 6962 transparency logs, SCITT statements and peer-court witnesses. NBF stays an optional witness.
+
+**Corrections recorded:**
+- The NCMS model's complexity score uses only accused and witness counts.
+- Development Data Lab data is CC BY-NC-SA 4.0.
+- Delhi/Bengaluru commercial courts already allocate at random.
+- OCR-draft speculative decoding is prior art (HSD).
+
+**Pending, not decided:** a proposed ownership amendment would allow permissively licensed open weights (Apache-2.0, MIT, BSD, OpenMDW-1.1) as bases or teachers, with a per-artifact licence check. Until Devansh accepts it, D002 and the 2026-10-22 note govern, and no teacher output or external engine is approved.
+
+Documentation only: no execution, model selection, benchmark, artifact approval or training.

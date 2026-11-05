@@ -1,5 +1,7 @@
 # Docs
 
+> 2026-11-05 research addendum: [aKriti · Vinti · Shruti blueprint](akriti-vinti-shruti-blueprint-2026-11.md) consolidates this week's validation (landscape, corrections, engine designs, kill tests, order of work). Vinti is reframed as verifiable, balanced case allocation. Documentation only.
+
 > 2026-10-22 planning addendum: the shared decision contract separates modality-specific observations from product policy. Acoustic and visual verifiers stay separate; a general natural-language decision model remains experimental. This is documentation, not implemented capability.
 
 This folder contains project documentation that supports implementation, onboarding, and operation.

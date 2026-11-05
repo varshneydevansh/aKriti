@@ -1,5 +1,7 @@
 # Vinti Court Downstream Spec
 
+> **2026-11-05 overlay:** Vinti is reframed as **verifiable, balanced case allocation** with effort tiers that carry stated error rates. See §23 and the [blueprint](akriti-vinti-shruti-blueprint-2026-11.md) §3. §17–18 (Fabric/Corda-style ledger adapter, NBF-first) are superseded as the *primary* trust design. §15–16 triage framing and §19–22 remain valid. Planned and unrun.
+
 **Status:** Draft downstream product spec  
 **Date:** 2026-05-20  
 **Purpose:** Define how aKriti can later support a court/legal document assistant without making the core aKriti project court-only.
@@ -477,3 +479,51 @@ For court auditability, every Vinti result must record:
 - evidence refs.
 - review state.
 - ledger readiness state.
+
+## 23. 2026-11-05 reframing: verifiable, balanced allocation
+
+**Thesis.** Courts already allocate some cases at random: Delhi/Bengaluru commercial courts since 2020, studied by J-PAL (Rao et al. 2026); eCourts CIS 3.0 has a random-allocation option. Vinti makes allocation **balanced, ungameable and publicly auditable**, and gives each case an effort estimate with a **stated error rate**. aKriti document features are a research add-on that must prove within-court predictive value (Stage B). They are not assumed.
+
+**Facts that changed the design:**
+- The NCMS Case Load Management Model (2024) scores complexity from **number of accused + number of witnesses** only. The longer factor list is a separate sub-committee recommendation on timelines.
+- Development Data Lab's 81M district-court records are **CC BY-NC-SA 4.0** and anonymised: research use only.
+- Every documented allocation scandal abroad (Ukraine, Georgia, Slovakia, Brazil, …) manipulated **inputs** (category edits, pool control, overrides), not the draw. SC Observer reports that the Registry can recategorise filings without notice.
+- *Asok Pande* (2018) and *Shanti Bhushan* (2018): the Chief Justice is Master of the Roster. Vinti makes allocation visible; overrides are allowed and logged, never blocked.
+
+**Engine (planned):**
+1. **Uniform-marginal balanced lottery.**
+   - Each eligible judge gets each case with probability 1/n, so the score cannot buy a judge.
+   - Balance comes from beacon-shuffled, tiered round-robin with capped carry-over (clinical-trial designs; Budish–Che–Kojima–Milgrom 2013).
+   - Publish q, the worst-case probability that a case lands on any one judge.
+   - The score never defines the judge pool.
+2. **Logged assignment probabilities.** These enable off-policy evaluation and separate judge effects from case effects.
+3. **Conformal survival effort tiers** with per-state × language coverage (Candès–Lei–Ren; Mondrian conformal). Estimates, not deadlines.
+4. **Betting-martingale audits:**
+   - a risk-limiting audit of extracted factors against page boxes;
+   - continuous tests that allocations and overrides match declared probabilities.
+5. **Learned monotone integer scorecard** (RiskSLIM/FasterRisk). Delphi weights act as bounds, and the worst-case gain from gaming each factor is published.
+
+**Trust layer (replaces §17–18 as primary):**
+- Each court runs an RFC 6962 transparency log (Tessera) with SCITT statements (RFC 9943/9942) holding hashes only.
+- Logged events: filing, extraction/score receipt, every category/marker edit, every recompute, pool commitment, beacon draw (drand), override + reason.
+- Peer courts witness each other's checkpoints with consistency proofs, quorum k > (n+f)/2.
+- Salted commitments for low-entropy fields.
+- Deterministic re-execution with reproducible builds instead of zk-proofs.
+- One SQLite file per case. NBF/Vishvasya is an optional extra witness.
+- The `VintiLedgerAdapter` interface in §17 can remain as an adapter boundary over this log.
+
+**Kill tests, in order:**
+- **A0 (public):** on Delhi/Bengaluru commercial-court random-allocation data, the balanced lottery must beat current practice on load spread, and metadata must add ≥ 0.02 C-index within judge.
+- **A (DDL, research licence):**
+  - Baseline: court × case type × filing year + court type + filing-to-first-hearing lag, with act/section markers added.
+  - Kill if the gain is < 0.02 C-index within court.
+- **B (partner):** aKriti-extracted features from real filings must add ≥ 0.02 C-index over A and produce identical features on two CPU architectures.
+
+**Wedge:** arbitration institutions. *CORE v. ECI SPIC SMO MCML* (2024 INSC 857) struck down one-sided arbitrator appointment; a verifiable neutral appointment log fits it. Commercial use cannot rely on DDL data.
+
+**Prior art to cite, not claim:**
+- Bakshi, Kim & Randhawa (MSOM 2024): Supreme Court queueing.
+- IME-USP auditable court randomisers (arXiv 1805.08141 and follow-ups).
+- Varma et al. (arXiv 2510.14892): registrar-field scheduler, synthetic data.
+- Fabri & Benkin (IJCA 2024): European case weighting (Romania's factor model).
+- Aithala et al. (Data & Policy 2024): court-level process dominates duration.

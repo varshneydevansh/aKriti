@@ -1,5 +1,7 @@
 # Plan: aKriti VLM Model Family and Platform
 
+> Current research overlay, 2026-11-05: [aKriti · Vinti · Shruti blueprint](akriti-vinti-shruti-blueprint-2026-11.md) and the [2026-11-05 decision note](akriti-decision-log.md). Order of work: shared deterministic core (`lipi-core`) → tokenizer-tax measurement → 60-page court bake-off → Vinti allocation study on public data → integer verifier + risk-controlled acceptance. Ownership amendment pending; planned and unrun.
+
 > Current decision overlay, 2026-10-22: [Shared Local Decision v0](akriti-shared-decision-contract-v0.md) and the [evidence plan](akriti-evidence-and-adaptive-compute-research-plan.md). Contract mechanics accompany existing foundations; visual and acoustic verifiers remain separate. Task-specific controls precede optional general/shared decision-model research. All new cards are planned and unrun.
 
 > Current planning overlay, 2026-10-20: [selective refinement and experimental routing](akriti-selective-refinement-and-recoverable-routing-research-plan.md) and [resumable Colab research](akriti-colab-resumable-experiment-workflow.md). Source/schema mechanics come first; document-VLM and CPU-reader controls may proceed alongside one another. Diffusion and recoverable token routing are experiments, not locked architecture. Historical sprint text below does not make a full OCR engine a prerequisite for the VLM lane.
