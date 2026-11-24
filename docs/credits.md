@@ -77,6 +77,7 @@ These rows were missing. The D rows used them before this page named them.
 | Learned cutting of bytes into chunks | H-Net, [paper](https://arxiv.org/abs/2507.07955), and [Cartesia's post](https://www.cartesia.ai/blog/from-tokens-to-bytes-part-2) | Shown against the usual tokens only at about 0.7 to 1.6 billion weights; small models were tested only on DNA. Untested at our size, and aksharas are an exact unit we already have |
 | A faster way to fit clusters | e-means, [paper](https://arxiv.org/abs/2611.09501) | Nothing of ours fits clusters yet. Its lesson is kept: an idea counts when it reaches the same result in less training |
 | Training labels kept only when two outside readers agree, and a small model taught by a big one | OCRia-nano-1 | The labels come from other models, and the filter threw away 53% of lines in scripts like ours, keeping the easy ones. Our labels come from printing text we already hold and scanning it (A1.8) |
+| A Python toolkit for drawing, converting and scoring boxes | Roboflow, [supervision](https://github.com/roboflow/supervision) (MIT), read 2026-11-24 | It is built for objects in photos and video, and it is Python, so nothing of it can ship. It may be used inside an experiment to score a region finder the standard way (A7.6); it gets a line above on the day it is |
 | Small voices trained on another model's audio | tiny-voca, [Alpa](https://alpa.blog/report) | Audio or labels made by another model are borrowed weights by another road |
 
 ## Bars we measure against, not sources
