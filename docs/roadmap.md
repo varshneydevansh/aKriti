@@ -132,7 +132,7 @@ Repository `~/lipi`. Public licence MPL-2.0. Everything here must give the same 
 | L2.7 | receipt, version 1 | `receipt.rs`, `schemas/` | the seam to Vinti | · |
 | L2.8 | known-answer vectors shared across languages | `testdata/vectors/` | agreeing without sharing code | · |
 | L2.9 | add an audited Ed25519 signature check | `Cargo.toml`, decision record | a signature proves who, a hash proves what | · |
-| L2.10 | a structure check on every build: no module cycles, no tangles, no field known outside its module, no shallow module. A report at first; it fails the build from D0 on | `justfile`, `AGENTS.md` | deep modules, narrow interfaces | · |
+| L2.10 | a structure check on every build (deslop-please): no module cycles, no tangles, no field known outside its module, no shallow module, no over-long file or over-wide folder. A report at first; it fails the build from D0 on. Needs `rust-analyzer` added to the pinned toolchain, as its own commit. The allow file starts with one entry, the generated `tables.rs`, with its reason. First run, 2026-11-24: that file was the only finding | `justfile`, `AGENTS.md`, `rust-toolchain.toml` | deep modules, narrow interfaces | · |
 
 ## L3. Numbers and checks
 
