@@ -103,6 +103,8 @@ All figures are the makers' own or Udgam's tests. None is ours.
 - **Our own runtime is lighter for certain, and faster only for a small model with code written for that one model.** We do not write a training framework, graphics-card code, or a general importer.
 - **"8-bit" is not the same bits everywhere.** Two 8-bit engines agreed on only about 960 of 1,000 inputs in one study, because of rounding and one x86 instruction that saturates. So the rounding rules go into the model format, and the plain and fast paths are checked against each other on the user's machine (S3.9, S3.11, S3.12). No shipped speech or document product was found that promises the same bits across chip makers.
 
+**Tricks moved from a box-finding model (LocateAnything, 2026-11-24).** It writes a whole box in one step and falls back to a slow path only when the fast one stumbles. The same shape fits Shruti: decode quickly, and search harder only on the stretch the check rejected (S6.17); speak a whole akshara as one block (S5.8); teach "nothing here" with sound that is not ours to write (S6.18); and train one body with a quick and a careful way of answering (S6.19). All four are experiments with nothing run.
+
 **Running the same layers more than once (Inkling, re-read 2026-11-23).** The verdict of 2026-11-22, "reading and hearing will not gain", was wrong. Report: `study-inkling-family-2026-11-23.md`.
 - In small speech models of the same stored size, looping lowered word errors: 3.72 to 2.98 at 5 million weights (Google, 2023).
 - At the same running cost, a plain model is still a little better. So looping buys a smaller download, not a faster or more accurate model. That suits the browser tier.

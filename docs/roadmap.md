@@ -21,12 +21,12 @@
 | Project | Stages | Rows on this map | Done | Marked NEW | Next |
 |---|---|---|---|---|---|
 | `lipi` (shared core) | L0–L6 | 50 | 15 | 4 | L2.1 |
-| `shruti` | S0–S7 | 78 | 0 | 14 | S0.1, then S6.1, alongside DoKey |
-| `akriti` | A0–A7 | 63 | 0 | 10 | A0.1, after S6 |
+| `shruti` | S0–S7 | 82 | 0 | 14 | S0.1, then S6.1, alongside DoKey |
+| `akriti` | A0–A7 | 66 | 0 | 10 | A0.1, after S6 |
 | `dokey` | D0–D8 | 74 | 0 | 2 | D0.1, after L2 and L3.3 |
 | `vinti` | V0–V9 | 69 | 3 models run; no product code | 4 | parked; V0.1 any time |
 
-334 rows in all, counted 2026-11-24. 15 are done.
+341 rows in all, counted 2026-11-24. 15 are done.
 
 **Motto: account for every bit.** Accuracy comes before size (Devansh, 2026-11-16). Each model has an accurate tier for Vinti and courts and a small tier for LibreOffice, Collabora Office, FilterTube and phones, both from one runtime.
 
@@ -260,6 +260,7 @@ Repository `~/Shruti`. Depends on `lipi`. **Order changed 2026-11-22:** S0 and S
 | S5.5 | new word: speak it, hear it, repair it | `vocab.rs` | admission test | · **NEW** |
 | S5.6 | service: text in, audio out | `shruti-serve/` | | · |
 | S5.7 | read aloud in LibreOffice | `libreoffice/` | | · |
+| S5.8 | speak in whole aksharas: each akshara's sound is written as one block, and all blocks at once, against writing one sound frame after another (exp) | `EXP-` | speed comes from writing whole units | · |
 
 ## S6. Your own model
 
@@ -281,6 +282,9 @@ Repository `~/Shruti`. Depends on `lipi`. **Order changed 2026-11-22:** S0 and S
 | S6.14 | the same middle layers run three times, against a plain model of the same download size and one of the same running cost (exp) | `EXP-` | stored bytes against running time | · |
 | S6.15 | train in the numbers we ship: whole-number forward pass from the first step, one scale per small block (exp) | `python/shruti_train/` | why a looped model breaks at 4 bits with one scale | · |
 | S6.16 | sound features as whole-number bins, against the usual features at equal model size (exp) | `EXP-` | an input with no floating point | · |
+| S6.17 | the quick decode first; search more widely only on the stretch the check rejected (exp) | `python/shruti_train/` | effort goes where the doubt is | · |
+| S6.18 | train with sound that is not ours to write: silence, music, a language we do not cover. Count how often words come out anyway (exp) | `python/shruti_train/` | "nothing here" has to be taught | · |
+| S6.19 | one body with two ways to write the answer, trained together: the quick one for the browser, the careful one for the accurate tier (exp) | `python/shruti_train/` | two tiers from one model | · |
 
 ## S7. Later
 
@@ -338,6 +342,7 @@ Repository `~/aKriti`. Depends on `lipi`. Starts after S6, because it reuses tha
 | A2.10 | the A2.2 line model as the small tier's own drafter, on real scans beside the two bars of A1.6 (exp) | `experiments/` | can a few million weights of ours stand between 85% and 96%? | · **NEW** (unpublished) |
 | A2.11 | when the exact check rejects a line: run the shared middle again, or read it at twice the size, or send it to the accurate tier. Which recovers most per second, with no more wrong accepts (exp) | `experiments/` | think longer, look closer, or ask a bigger model | · **NEW** (combination not found published) |
 | A2.12 | a line reader with no attention and no memory cells, only convolutions, against the S6 shape at equal size on Devanagari lines (exp) | `experiments/` | the easiest body to run in whole numbers; nobody has published this for Devanagari | · |
+| A2.13 | train the line reader with crops that hold no text: stamps, signatures, blank paper. Count how often it reads something anyway (exp) | `experiments/` | "nothing here" has to be taught | · |
 
 ## A3. The other friends
 
@@ -385,6 +390,8 @@ Repository `~/aKriti`. Depends on `lipi`. Starts after S6, because it reuses tha
 | A6.1 | evidence card: crop, rivals, each friend's reading | `apps/workbench/` | showing why | · **NEW** |
 | A6.2 | keyboard-first review and correction | `apps/workbench/` | | · |
 | A6.3 | audit sampling of accepted blocks | `apps/workbench/` | honest calibration | · |
+| A6.7 | a long document stays smooth: only the lines on screen are built, and page images are cut into tiles kept in a cache | `apps/workbench/` | do only the work that can be seen | · |
+| A6.8 | a speed test for every key in review, with a stated limit | `tests/` | speed is a test, not a hope | · |
 | A6.4 | LibreOffice itself: open a scan as a document (C++, LibreOffice style) | LibreOffice core patch | calling our library from LibreOffice | · |
 | A6.5 | LibreOffice itself: each paragraph keeps its place on the page | LibreOffice core patch | provenance in ODF | · |
 | A6.6 | LibreOffice itself: hover a paragraph, see the scan and its evidence | LibreOffice sidebar | the workbench inside the editor | · |
