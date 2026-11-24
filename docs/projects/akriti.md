@@ -114,6 +114,8 @@ The other paper called Mirage (arXiv 2506.17218) is unrelated work on large mode
 - **Flattening curled pages** uses text-line cues, not a general depth model.
 - **The screens stay as pages in the browser** (arch-0009). A native Rust app drawn on the graphics card was studied (Quiet.md): it needs newer graphics drivers than old court laptops have. Its way of measuring speed is worth copying.
 
+- **LocateAnything-3B (NVIDIA, read 2026-11-24):** a 3-billion-weight model that finds boxes from a typed request. Not usable: research licence, graphics card only, random sampling by default. Its speed trick solves a cost aKriti avoids, since no model of ours writes coordinates. Kept: score box finders at a strict overlap too (A7.6).
+
 ## When the check rejects a line (added 2026-11-23)
 Three things can be tried before a person is asked: run the model's shared middle again, read the line at twice the size, or send it to the accurate tier. Experiment A2.11 measures which recovers the most lines per second without accepting more wrong ones. The trigger is the exact check, never the model's own confidence, and the number of passes is written into the line's record, so a replay gives the same result. The idea of running layers again comes from Thinking Machines' Inkling models; the combination with an exact check was not found published.
 

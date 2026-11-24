@@ -398,7 +398,7 @@ Repository `~/aKriti`. Depends on `lipi`. Starts after S6, because it reuses tha
 | A7.3 | is this scan readable at all? | · |
 | A7.4 | check codes in the footer of pages we write | · |
 | A7.5 | language packs beyond Hindi | · |
-| A7.6 | what is on the page and where: measure candidates for finding regions, Mirage among them (exp) | · |
+| A7.6 | what is on the page and where: measure candidates for finding regions (exp). Scored at a loose overlap and a strict one (0.95), because a box that is a little loose cuts off a matra. Bars for research only, never shipped: Mirage and NVIDIA's LocateAnything-3B | · |
 | A7.7 | the small tier in FilterTube: read a thumbnail in the browser and help blur or hide it. Older plan: [akriti-filtertube-local-vlm-plan.md](akriti-filtertube-local-vlm-plan.md) | · |
 | A7.8 | the small tier in Collabora Office | · |
 | A7.9 | land papers: parcel, khasra and khata numbers as checked fields | · |
