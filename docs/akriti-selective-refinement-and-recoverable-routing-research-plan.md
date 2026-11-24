@@ -100,3 +100,13 @@ Sources checked for the 2026-10-20 planning assessment; publisher/paper results 
 | [Colab FAQ](https://research.google.com/colaboratory/faq.html) | Variable resources, interruption-aware planning and cloud I/O boundaries | Workflow reference; no allocation started |
 
 Aurora, intermediate CTC, Indic tokenization and low-bit speech findings are detailed in Shruti's separate research plan. Speech throughput does not establish document quality or choose the aKriti architecture.
+
+## 2026-10-23 Supplement: Visual Allocation Before More Complex Routing
+
+Reference [90] motivates [EXP-050's visual-bandwidth controls](akriti-indic-visual-bandwidth-and-reward-audit-plan.md), not adoption of another architecture or reader. Separate original-source detail, visual tokens per glyph and final decoding accuracy. Same-raster enlargement can change the representation without adding detail; a fresh vector render is a different intervention. Fixed scans retain their original information limits.
+
+Use matched effective visual-token budgets where possible to compare enlargement versus fresh source rendering. Hold reader weights, prompt, output cap, precision and vocabulary fixed. If the image processor caps or rounds budgets differently, report the mismatch rather than claiming an isolated resolution result. Internal probes are diagnostics, not a substitute for critical-character and structural accuracy.
+
+EXP-035/042 then compare fixed controls with one bounded context-preserving crop reread; EXP-050 is the allocation diagnostic, not a duplicate escalation policy. Preserve geometry and candidate history, audit confidently wrong non-escalated regions, and count selector/render/reconciliation plus model-residency costs. In-model deferral under EXP-043 and diffusion under EXP-044 remain separate, later experiments.
+
+Use deterministic faithfulness/structure checks before any reward-training proposal. Treat inferred chart quantities and unreadable marks explicitly; a valid serialized artifact does not make its content source-verified. The external annotation pipeline and its outputs are not permitted labels or verifiers. Everything in this supplement is planned and unrun, with no execution or artifact approval.

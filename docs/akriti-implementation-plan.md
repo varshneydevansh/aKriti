@@ -1078,3 +1078,30 @@ The platform remains VLM-first with complementary owned CPU capabilities. No ext
 Prospective acceptance cases include stale/cancelled observations, unavailable evidence, option identity, out-of-scope calibration, no duplicate action and no unlogged correction. These are future tasks, not tests run now.
 
 Retain independent product scorecards and actual device memory/latency. A low-bit file, cached-state benchmark, small pilot or Colab run does not establish Indic quality, local deployment, novelty or funding.
+
+## 2026-10-23 Overlay: Indic Visual Bandwidth and Audit Objectives
+
+See [the phased visual-bandwidth plan](akriti-indic-visual-bandwidth-and-reward-audit-plan.md), reference [90] and EXP-050. This supplements existing EXP-035/042 and does not replace the VLM-first milestone order.
+
+1. Prepare rights-cleared source/render/transform fixtures with independently checked Indic critical marks, fields, structure and unreadability. Check that synthetic expected glyphs are actually visible after shaping and clipping.
+2. Establish a fixed available document-VLM control alongside complementary native/CPU-reader work. No outside OCR pipeline, teacher labels or text-only visual judge supplies the baseline.
+3. After separate approval, isolate effective visual allocation from source detail: low budget, enlarged same raster, then matched-token fresh source rendering where available. Record actual processor caps and final reading, not only requested DPI or internal probes.
+4. Add at most one context-preserving source reread under EXP-035/042. Freeze the selector on development data and audit non-escalated errors as well as selected crops. Keep source/geometry and review authority unchanged.
+5. Build deterministic omission, invention, binding, duplication, truncation and unsupported-formatting checks before proposing reward training. Distinguish chart estimates from directly transcribed values.
+6. Use separate grouped calibration and sealed source slices to measure critical accepted errors, coverage, reviewer burden and complete local latency/memory. A tiny mechanics pilot is not deployment evidence.
+7. Consider precision, speculative/diffusion decoding or learned routing only as later isolated experiments. Authorized Colab training follows the existing complete-state resumable workflow and cannot establish device readiness.
+
+All steps remain planned and unrun. No model/download/training approval, universal reader claim, reward-training requirement, local performance result or change to Shruti's ASR-first scope is created by this overlay.
+
+## 2026-10-23 Overlay: Resource Lifetimes and Packed Operators
+
+See [the memory-lifetime plan](akriti-memory-lifetime-and-packed-execution-research-plan.md), references [91]-[95], EXP-051 and EXP-052. These supplement existing runtime/precision controls, not a new mandatory architecture.
+
+1. Preserve VLM and complementary CPU baseline work in parallel. Label source/geometry and record actual render/crop context before optimizing lifetimes.
+2. Profile live allocation owners, aliases, last consumers and asynchronous completion. Separate weights, render/features, decoder/state, queues, scratch and runtime overhead without double-counting shared memory.
+3. EXP-051 changes one measured copy/lifetime at fixed visual budget, precision and reader policy. Preserve Indic neighboring marks and cross-region/table context; source artifacts remain immutable.
+4. EXP-052 is optional only if expansion/traffic is material. Freeze quantized weights/scales and compare expanded reference versus packed/tile execution before any new bit width, QAT or capacity change.
+5. Integrate bounded rereads and explicit stale/cancelled/unavailable evidence with existing EXP-035/042. Regeneration cost and review burden count; a cache does not establish source truth.
+6. Promote only from supported critical-field/geometry/structure quality and full local p95/memory evidence on independent slices. Keep session recovery, training checkpoints and edit authority distinct; authorized Colab work cannot prove local deployment.
+
+Everything remains planned and unrun. No original document, recording or model file is consumed by analogy with archive extraction. Shruti's acoustic experiments remain separate and ASR first; TTS/general models/custom kernels do not block initial usable products.

@@ -1,5 +1,7 @@
 <!-- Tracked copy of LOCAL_DOCS/claude-finalization-2026-11-01/BLUEPRINT.md (2026-11-05). -->
 
+> **2026-11-10:** superseded where it differs by the [master spec](master-spec-2026-11.md), whose §2 lists the corrections. The maths explanations here still stand.
+>
 > **Status:** research blueprint, 2026-11-05. Planned and unrun: no model, benchmark, allocation result or novelty claim here is established by aKriti/Vinti/Shruti work yet.
 >
 > **Evidence:** the cited reports live in `LOCAL_DOCS/claude-finalization-2026-11-01/evidence/`, which is git-ignored and local only.

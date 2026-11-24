@@ -1,5 +1,11 @@
 # Docs
 
+> 2026-11-17: motto **account for every bit**; accuracy before size. Vinti is now a pre-processor for courts, in Rust. Read [START-HERE.md](START-HERE.md), then [projects/vinti-architecture.md](projects/vinti-architecture.md). Devansh's rulings with dates are in [decisions/README.md](decisions/README.md).
+>
+> 2026-11-11: read [START-HERE.md](START-HERE.md) first (one page), then [roadmap.md](roadmap.md) for every stage and commit, and [build-plan.md](build-plan.md) for layers and APIs.
+>
+> 2026-11-10: **start here.** [Master spec](master-spec-2026-11.md) (Shruti → aKriti → Vinti; supersedes the blueprint where they differ), [constitution draft](constitution-draft.md) and [learning ladder](learning-ladder.md). Characters and their jobs: [brand and friends](brand-and-friends.md). Planned and unrun.
+
 > 2026-11-05 research addendum: [aKriti · Vinti · Shruti blueprint](akriti-vinti-shruti-blueprint-2026-11.md) consolidates this week's validation (landscape, corrections, engine designs, kill tests, order of work). Vinti is reframed as verifiable, balanced case allocation. Documentation only.
 
 > 2026-10-22 planning addendum: the shared decision contract separates modality-specific observations from product policy. Acoustic and visual verifiers stay separate; a general natural-language decision model remains experimental. This is documentation, not implemented capability.
