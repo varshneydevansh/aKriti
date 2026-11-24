@@ -74,6 +74,13 @@ These rows were missing. The D rows used them before this page named them.
 | Aadhaar's signed QR code | UIDAI: the Aadhaar Act, section 8A, and the offline-verification regulations as amended 9 Dec 2025. UIDAI's own format manual no longer opens, so the byte layout was read from the open decoder [pyaadhaar](https://github.com/Tanmoy741127/pyaadhaar) and must be confirmed on our own cards | the format and the signature check, in our own code | their code; the Aadhaar number, the photo and the QR data are never kept | DoKey D6.6 to D6.9 |
 | Settling a group's debts: the simple pairing rule and its bound; the true fewest payments is a hard problem in general | Verhoeff, "Settling Multiple Debts Efficiently" ([paper](https://wstomv.win.tue.nl/publications/settling-debts-problems.pdf)); Pătcaş ([paper](https://arxiv.org/abs/1111.3663)) | the two methods | | DoKey D3.5, D3.8 |
 
+## Tools and habits for keeping the code sane (added 2026-11-24)
+
+| What | From | What we take | What we do not | Used in |
+|---|---|---|---|---|
+| Four structure checks for Rust: module cycles, tangles, leaked fields, shallow modules | [deslop-please](https://github.com/deterministic-machines/deslop-please) (MIT, version 0.1.4), after Ousterhout's book "A Philosophy of Software Design" | the tool itself, as a build-time check like our lints. It never ships | its allow file as a way to hide errors | lipi L2.10, then every repository |
+| Say the task back before starting; stop after two failed fixes on one assumption; a review finding needs a run that shows it; prefer deleting | [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT), by poteto | the four habits, in our own words, in the hand-over template | the plugin itself; its rule against comments, because our commits teach; its view that plans are not needed; its panels of several large models | the hand-over template in the roadmap |
+
 ## Ideas read and not taken
 
 | Idea | From | Why not |

@@ -20,13 +20,13 @@
 
 | Project | Stages | Rows on this map | Done | Marked NEW | Next |
 |---|---|---|---|---|---|
-| `lipi` (shared core) | L0–L6 | 50 | 15 | 4 | L2.1 |
+| `lipi` (shared core) | L0–L6 | 51 | 15 | 4 | L2.1 |
 | `shruti` | S0–S7 | 82 | 0 | 14 | S0.1, then S6.1, alongside DoKey |
 | `akriti` | A0–A7 | 66 | 0 | 10 | A0.1, after S6 |
 | `dokey` | D0–D8 | 74 | 0 | 2 | D0.1, after L2 and L3.3 |
 | `vinti` | V0–V9 | 69 | 3 models run; no product code | 4 | parked; V0.1 any time |
 
-341 rows in all, counted 2026-11-24. 15 are done.
+342 rows in all, counted 2026-11-24. 15 are done.
 
 **Motto: account for every bit.** Accuracy comes before size (Devansh, 2026-11-16). Each model has an accurate tier for Vinti and courts and a small tier for LibreOffice, Collabora Office, FilterTube and phones, both from one runtime.
 
@@ -38,7 +38,7 @@ Changed 2026-11-22 by Devansh's decisions: DoKey is built first, Shruti and aKri
 
 | Lane | Order | Work | Why here |
 |---|---|---|---|
-| Build | 1 | L2.1–L2.9: exact bytes, hashes, proofs, receipts, signatures. Then L3.3, the calendar | DoKey's record stands on these; its notice dates need the calendar |
+| Build | 1 | L2.1–L2.10: exact bytes, hashes, proofs, receipts, signatures, and the structure check. Then L3.3, the calendar | DoKey's record stands on these; its notice dates need the calendar |
 | Build | 2 | D0–D7: DoKey, to a pilot in one area | A real product, with a place kept for speech and for reading papers |
 | Model | alongside | S6.1–S6.6: a network, its training, and Shruti Zero on about 100 hours | The skill an AI lab asks for. Training runs wait for hours, so it fits beside the build lane |
 | Model | then | L3.4, L3.6, L4.1, L5, then S3.1–S3.5, S3.9, S3.11 and S3.12, then S6.9–S6.11: Shruti Zero in our own Rust program, limited to what a profile question can be answered with, in the browser | A narrow job is where a small model can be accurate. The browser build is L4.1; number words are L3.4 and L3.6 |
@@ -59,10 +59,16 @@ Read AGENTS.md, STATE.md and CONSTITUTION.md first.
 
 Do exactly one row of the roadmap: <ID> "<commit title>".
 - Touch only: <the "Where" column>.
+- Before writing, say in three lines what this row does and what it does not.
 - One concept, about 150 hand-written lines, with its tests in the same commit.
+- Prefer deleting to adding. No wrapper that has one caller.
 - No new dependency. Whole numbers only on any path to a hash.
 - If the row uses an outside idea or data set, it must already be in the credits page; name it on an `Idea-from:` line in the commit message.
 - Run `just check`. It must pass.
+- If it fails twice for the same reason, stop and report. Do not try a third
+  fix that rests on the same assumption.
+- Never quiet a structure error by moving code around or by adding to the
+  allow file. That file changes only on Devansh's word.
 - Write the commit message from .gitmessage, with the Lesson line and
   "Assisted-by: <tool and model>; explain-back pending".
 - Commit on the current branch. Do not merge and do not push.
@@ -70,6 +76,8 @@ Do exactly one row of the roadmap: <ID> "<commit title>".
 - Finish with three questions I should be able to answer about this commit,
   and one input for me to work through by hand.
 ```
+
+**Reviewing a row.** When a second agent reviews the commit, a finding counts only if it comes with a failing test or a command that shows it. Opinions without a run are dropped.
 
 A row is done when its line in `docs/course/progress.md` says `passed`. That check is the explain-back, and it is where the learning happens.
 
@@ -124,6 +132,7 @@ Repository `~/lipi`. Public licence MPL-2.0. Everything here must give the same 
 | L2.7 | receipt, version 1 | `receipt.rs`, `schemas/` | the seam to Vinti | · |
 | L2.8 | known-answer vectors shared across languages | `testdata/vectors/` | agreeing without sharing code | · |
 | L2.9 | add an audited Ed25519 signature check | `Cargo.toml`, decision record | a signature proves who, a hash proves what | · |
+| L2.10 | a structure check on every build: no module cycles, no tangles, no field known outside its module, no shallow module. A report at first; it fails the build from D0 on | `justfile`, `AGENTS.md` | deep modules, narrow interfaces | · |
 
 ## L3. Numbers and checks
 
@@ -416,7 +425,7 @@ Repository `~/aKriti`. Depends on `lipi`. Starts after S6, because it reuses tha
 
 Repository `dokey` (to be created; Rust). One page on it: [projects/dokey.md](projects/dokey.md). **Added 2026-11-22** by Devansh's decision: DoKey is Vinti in miniature and is built before Vinti. Its record is Vinti's log, version 0, and lives in `lipi` as the crate `bahi`.
 
-It needs L2.1 to L2.9 and L3.3 (the calendar, for D2.5) first. It does not need the rest of L1.
+It needs L2.1 to L2.10 and L3.3 (the calendar, for D2.5) first. It does not need the rest of L1.
 
 ## D0. Workshop
 
