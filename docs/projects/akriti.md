@@ -140,6 +140,26 @@ Reports: `study-liteparse-2026-11-24.md`, `study-ocria-nano-2026-11-24.md`.
 
 **Open decision: who opens the PDF.** Inside LibreOffice, its own PDF import does. Outside it, aKriti's first version takes page images only. Writing our own PDF reader is not planned.
 
+## What Patram 1.5 teaches (read 2026-11-26)
+Report: `study-patram-1-5-2026-11-26.md`. Devansh's ruling: its weights are not used in any tier. It is read to check our ideas and to find what we are missing.
+
+**Where it comes from.** It is a fine-tune, not a model trained from nothing. Its parts are Google's SigLIP 2 image encoder and the Allen Institute's Olmo-3-7B language model, and its weight count equals the Allen Institute's Molmo2-O-7B exactly. Its training data is not disclosed. There is no paper.
+
+**What it does not have.** No positions: it "carries no coordinates". No Hindi score: every test was run by its makers, on English items. Nothing outside the model checks its "I don't know", and on an outside test of made-up answers it ranks 14th of 21. Its abstention examples are illustrations written by hand, which the blog states.
+
+| What we were missing | Row |
+|---|---|
+| Trap pages that test honesty, with the wrong answer written down | A1.10 |
+| A reason on every held-back value, with the best guess kept beside it | A4.5 |
+| Tick boxes and blank fields as three clear answers | A3.14 |
+| How readable a region is, measured in plain code | A3.15 |
+| Tables as rows, columns and merged cells | A3.16 |
+| Asking for one part of a page | A7.10 |
+| Overlapping windows where each overlap has one owner | A2.14 |
+| Features from two depths, so small marks survive | A2.15 |
+
+**Where it will stay ahead.** Open questions about a page, charts, and choosing by meaning. aKriti does not plan those. A check also cannot read what the drafter missed.
+
 ## Beside Sarvam
 Sarvam sells Indic document reading from its cloud at about ₹0.50 a page. aKriti differs in three ways: it runs on the user's own machine, it shows its evidence for every line, and its verdict can be re-checked on any computer. On raw reading accuracy a large cloud model will lead at first.
 

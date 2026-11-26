@@ -22,11 +22,11 @@
 |---|---|---|---|---|---|
 | `lipi` (shared core) | L0–L6 | 52 | 15 | 4 | L2.1 |
 | `shruti` | S0–S7 | 83 | 0 | 14 | S0.1, then S6.1, alongside DoKey |
-| `akriti` | A0–A7 | 66 | 0 | 10 | A0.1, after S6 |
+| `akriti` | A0–A7 | 74 | 0 | 10 | A0.1, after S6 |
 | `dokey` | D0–D8 | 75 | 0 | 2 | D0.1, after L2 and L3.3 |
 | `vinti` | V0–V9 | 69 | 3 models run; no product code | 4 | parked; V0.1 any time |
 
-345 rows in all, counted 2026-11-26. 15 are done.
+353 rows in all, counted 2026-11-26. 15 are done.
 
 **Motto: account for every bit.** Accuracy comes before size (Devansh, 2026-11-16). Each model has an accurate tier for Vinti and courts and a small tier for LibreOffice, Collabora Office, FilterTube and phones, both from one runtime.
 
@@ -338,6 +338,7 @@ Repository `~/aKriti`. Depends on `lipi`. Starts after S6, because it reuses tha
 | A1.7 | the page record: regions with ids, values that point to a region, who produced each value and whether the check accepted it | `akriti-engine/record.rs` | every value carries its evidence | · |
 | A1.8 | print and scan: pages whose text we already hold, printed, then scanned and photographed, in any script (exp) | `data/manifests/` | real scans with exact labels, made at home | · |
 | A1.9 | score every reader three ways: characters right, whole lines right, and its worst page (exp) | `experiments/` | 98.8% of characters was 63.5% of whole lines in one published Hindi reader | · |
+| A1.10 | trap pages, about 20 of each kind: a blank form, a ticked and an unticked box, a blurred amount, a form that disagrees with itself, a value that is not on the page, and a look-alike beside the right value (an Aadhaar number where a PAN is asked). Each page carries the wrong answer a careless reader gives and the reason we must give (exp) | `data/manifests/` | you cannot claim honesty you never tested | · |
 
 ## A2. The check
 
@@ -356,6 +357,8 @@ Repository `~/aKriti`. Depends on `lipi`. Starts after S6, because it reuses tha
 | A2.11 | when the exact check rejects a line: run the shared middle again, or read it at twice the size, or send it to the accurate tier. Which recovers most per second, with no more wrong accepts (exp) | `experiments/` | think longer, look closer, or ask a bigger model | · **NEW** (combination not found published) |
 | A2.12 | a line reader with no attention and no memory cells, only convolutions, against the S6 shape at equal size on Devanagari lines (exp) | `experiments/` | the easiest body to run in whole numbers; nobody has published this for Devanagari | · |
 | A2.13 | train the line reader with crops that hold no text: stamps, signatures, blank paper. Count how often it reads something anyway (exp) | `experiments/` | "nothing here" has to be taught | · |
+| A2.14 | a long line is read in overlapping windows; every column of an overlap belongs to exactly one window, so the pieces join exactly and nothing is read twice | `kriti/window.rs` | seeing the neighbour is not the same as owning it | · |
+| A2.15 | give the reader features from two depths, an early one for small marks and a late one for shapes, and shrink along the line only so a matra is not averaged away. Measured on the ि/ी and nukta pairs (exp) | `experiments/` | small marks live in early layers | · |
 
 ## A3. The other friends
 
@@ -366,7 +369,7 @@ Repository `~/aKriti`. Depends on `lipi`. Starts after S6, because it reuses tha
 | A3.3 | Kagaz: the text layer against the pixels, value by value and akshara by akshara: ink where the text says, none where it says nothing | `kagaz/` | hidden text; a second reading must be checked, not trusted | · |
 | A3.4 | Mohar: ink that is not text | `mohar/` | stamps and signatures | · |
 | A3.5 | Phoolu: dates, sections, case numbers | `phoolu/` | L3 and L5 reused | · |
-| A3.6 | Phoolu: amounts add up; weekday matches date | `phoolu/` | redundancy across a file | · |
+| A3.6 | Phoolu: amounts add up; weekday matches date. A sum may support or refute a value read from a hard-to-read region | `phoolu/` | redundancy across a file | · |
 | A3.7 | Uljhan: disagreement between sources | `uljhan/` | | · |
 | A3.8 | unclaimed ink | `rekha/` | catching dropped text | · |
 | A3.9 | remove one friend at a time (exp) | `experiments/` | which earn their place | · |
@@ -374,6 +377,9 @@ Repository `~/aKriti`. Depends on `lipi`. Starts after S6, because it reuses tha
 | A3.11 | an invisible text layer over a scan is another program's reading: a draft with an unknown producer, never a second witness | `kagaz/` | two copies of one guess are one guess | · |
 | A3.12 | reading order by cutting the page at its emptiest bands, in whole numbers | `rekha/order.rs` | the XY-cut, by hand first | · |
 | A3.13 | name the lines we already cut (heading, table cell, footer, caption) instead of asking a model to write the layout (exp) | `experiments/` | a model that only names existing lines cannot invent text | · |
+| A3.14 | tick boxes and blank fields by counting ink: a box is ticked, empty or unclear; a field is filled, empty or absent | `mohar/box.rs` | three answers, never a guess | · |
+| A3.15 | how readable is this region: contrast, stroke width and blur in whole numbers, stored with the value. Below the bar it is "found, not read" before any model runs | `kagaz/legible.rs` | a pixel measure can grade blur; a reader cannot | · |
+| A3.16 | tables: rows and columns from ruled lines and gaps, merged cells kept, each cell a region | `rekha/table.rs` | a table is geometry before it is text | · |
 
 ## A4. The verdict
 
@@ -383,6 +389,7 @@ Repository `~/aKriti`. Depends on `lipi`. Starts after S6, because it reuses tha
 | A4.2 | one threshold with a stated error rate (exp) | `verdict.rs`, L6.5 | what the guarantee does not cover | · |
 | A4.3 | one audit draw, three proofs | `audit.rs` | storage, re-run, error rate | · **NEW** |
 | A4.4 | say what the check cannot see | `verdict.rs`, docs | honest limits | · |
+| A4.5 | a held-back value says why, from a closed list set by the check that failed: not on the page, field is empty, ink unreadable, sources disagree, not our script, wrong kind of page. The best guess is kept beside it, marked as not accepted, with the next step | `verdict.rs`, `record.rs` | a refusal is information | · |
 
 ## A5. Outputs and service
 
@@ -422,6 +429,7 @@ Repository `~/aKriti`. Depends on `lipi`. Starts after S6, because it reuses tha
 | A7.7 | the small tier in FilterTube: read a thumbnail in the browser and help blur or hide it. Older plan: [akriti-filtertube-local-vlm-plan.md](akriti-filtertube-local-vlm-plan.md) | · |
 | A7.8 | the small tier in Collabora Office | · |
 | A7.9 | land papers: parcel, khasra and khata numbers as checked fields | · |
+| A7.10 | ask for a part: one table or one section by its label. Plain code selects it; no model rewrites it | · |
 
 ---
 

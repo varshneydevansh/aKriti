@@ -49,6 +49,8 @@ These are rulings, with their dates. They outrank the proposed records below whe
 - From LiteParse and OCRia-nano-1 (read 2026-11-24): a PDF's text layer is checked against the pixels, never trusted; a layout model only names lines that already exist. Their weights and outputs are not used (A3.3, A3.10 to A3.13).
 - DoKey, after the review of 2026-11-24: no face matching in version 1; the holder of an Aadhaar card is tied to it by the phone digits inside the signed QR (D6.8); a lost key is replaced with a flatmate's vouching (D2.8, D2.9); sign-in codes go by SMS. Lawyer items are listed on the DoKey page.
 - aKriti does not write its own PDF reader: inside LibreOffice it uses LibreOffice's, and outside it version 1 takes page images.
+- 2026-11-26 (Devansh): a finished rival's weights are never used in our tiers, even under an open licence. We trace where it came from and build our own. Patram 1.5 is a fine-tune of the Allen Institute's Molmo2 with Google's SigLIP 2.
+- Every example we publish is marked as a real run or as an illustration (credits rule 7).
 - Rented training compute, such as Hugging Face Jobs, falls under "Python training tools that never ship". Only open data goes there.
 
 ## The proposed records

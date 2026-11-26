@@ -9,6 +9,7 @@
 4. **A commit that uses an outside idea names it** in its message, on a line that starts `Idea-from:`.
 5. **Read the licence again on the day of download.** Licences below were read on the dates shown. Nothing here has been downloaded yet.
 6. **Ideas are free to reuse; words and code are not.** We write our own code and our own text. We do not copy either.
+7. **Every example we show is marked** as a real run or as an illustration written by hand.
 
 ## Speech data (read 2026-11-11)
 
@@ -46,6 +47,8 @@ Also used: the Unicode Character Database files, under the Unicode licence, pinn
 | One speech model trained with two ways of writing its answer | Watanabe and others, 2017, hybrid CTC and attention (from memory, not yet re-read) | the baseline for S6.19 | | Shruti S6.19 |
 | Screens that stay fast: build only what is on screen, cache what was already laid out, and hold every action to a time limit | Zed's [gpui](https://crates.io/crates/gpui) (Apache-2.0); crate page read 2026-11-24, design known from Zed's own posts, not re-read | the three habits | the framework. Our screens stay pages in the browser (arch-0009) | aKriti A6.7, A6.8; DoKey D5.9 |
 | Turn a vector by a random rotation before rounding it, so few bits lose little | Zandieh and others, Google, TurboQuant ([paper](https://arxiv.org/abs/2504.19874)), not re-read today; met through [Atomic Chat](https://atomic.chat/), which builds it in | the idea, with a sign-flip and Hadamard turn so it stays in whole numbers | Atomic Chat's speed figures, which are the maker's own and for large graphics cards | Shruti S3.13 |
+| A map of reasons to hold back (not on the page, cannot be read, the page cannot settle it) and a record that keeps the reason, a best guess and the next step | BharatGen, [Patram 1.5](https://bharatgen.com/blogs/introducing-patram-1-5/), read 2026-11-26 | the map as our trap-page test plan; the shape of the record. Our reasons come from the check that failed, not from the model | the weights, in any tier (Devansh, 2026-11-26). Its abstention examples are illustrations written by hand, and its blog says so | aKriti A1.10, A4.5 |
+| Cut a page into overlapping tiles where each overlap has one owner; features from two depths; shrink by a learned choice, not an average | Allen Institute for AI, Molmo2, on which Patram 1.5 is built (same weight count, same settings but for the tile limit), with Google's SigLIP 2 encoder; as described for Patram | the three ideas, at line scale | both models | aKriti A2.14, A2.15 |
 | Whole-number-only inference | Jacob and others, 2018, [paper](https://arxiv.org/abs/1712.05877) | the method | | Shruti S3 |
 | A reference, a shipped implementation and a check between them | PyTorch compiler devlog, [post](https://docs.pytorch.org/devlogs/compiler/2026-07-25-pytorch-a-reference-language/) | the three-part check | | Shruti S3.9 to S3.12 |
 | The same bits on every machine, for a model | Karim, 2026, "Deterministic, Reproducible Inference in Exact Integer Arithmetic" ([paper](https://arxiv.org/abs/2611.13730)); its software is called tritify | the goal; it covers language models only | | Shruti S3.12 |
@@ -98,4 +101,4 @@ These rows were missing. The D rows used them before this page named them.
 
 ## Bars we measure against, not sources
 
-Udgam Labs' Hindi model, Adalat AI's Koyal, PaddleOCR's Devanagari reader, IndicOCR, and LiteParse with OCRia-nano-1 (if its licence allows measuring; it publishes no score for any Indian script). Their numbers are quoted with their makers named, and re-measured on our own harness before any comparison is published.
+Udgam Labs' Hindi model, Adalat AI's Koyal, PaddleOCR's Devanagari reader, IndicOCR, LiteParse with OCRia-nano-1 (if its licence allows measuring; it publishes no score for any Indian script), and BharatGen's Patram 1.5 (7.8 billion weights; every score is its maker's own, on English items; no Hindi number). Their numbers are quoted with their makers named, and re-measured on our own harness before any comparison is published.
