@@ -105,6 +105,8 @@ All figures are the makers' own or Udgam's tests. None is ours.
 
 **Tricks moved from a box-finding model (LocateAnything, 2026-11-24).** It writes a whole box in one step and falls back to a slow path only when the fast one stumbles. The same shape fits Shruti: decode quickly, and search harder only on the stretch the check rejected (S6.17); speak a whole akshara as one block (S5.8); teach "nothing here" with sound that is not ours to write (S6.18); and train one body with a quick and a careful way of answering (S6.19). All four are experiments with nothing run.
 
+**Turning numbers before rounding them (TurboQuant, through Atomic Chat, 2026-11-26).** Rounding to few bits hurts most when a few numbers are much larger than the rest. A sign-flip and a Hadamard turn, which need only additions, spread the large values evenly first. Experiment S3.13 tests whether one scale then does the work of a scale per block. Nothing run.
+
 **Running the same layers more than once (Inkling, re-read 2026-11-23).** The verdict of 2026-11-22, "reading and hearing will not gain", was wrong. Report: `study-inkling-family-2026-11-23.md`.
 - In small speech models of the same stored size, looping lowered word errors: 3.72 to 2.98 at 5 million weights (Google, 2023).
 - At the same running cost, a plain model is still a little better. So looping buys a smaller download, not a faster or more accurate model. That suits the browser tier.

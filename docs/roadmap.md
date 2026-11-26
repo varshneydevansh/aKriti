@@ -20,13 +20,13 @@
 
 | Project | Stages | Rows on this map | Done | Marked NEW | Next |
 |---|---|---|---|---|---|
-| `lipi` (shared core) | L0–L6 | 51 | 15 | 4 | L2.1 |
-| `shruti` | S0–S7 | 82 | 0 | 14 | S0.1, then S6.1, alongside DoKey |
+| `lipi` (shared core) | L0–L6 | 52 | 15 | 4 | L2.1 |
+| `shruti` | S0–S7 | 83 | 0 | 14 | S0.1, then S6.1, alongside DoKey |
 | `akriti` | A0–A7 | 66 | 0 | 10 | A0.1, after S6 |
-| `dokey` | D0–D8 | 74 | 0 | 2 | D0.1, after L2 and L3.3 |
+| `dokey` | D0–D8 | 75 | 0 | 2 | D0.1, after L2 and L3.3 |
 | `vinti` | V0–V9 | 69 | 3 models run; no product code | 4 | parked; V0.1 any time |
 
-342 rows in all, counted 2026-11-24. 15 are done.
+345 rows in all, counted 2026-11-26. 15 are done.
 
 **Motto: account for every bit.** Accuracy comes before size (Devansh, 2026-11-16). Each model has an accurate tier for Vinti and courts and a small tier for LibreOffice, Collabora Office, FilterTube and phones, both from one runtime.
 
@@ -38,7 +38,7 @@ Changed 2026-11-22 by Devansh's decisions: DoKey is built first, Shruti and aKri
 
 | Lane | Order | Work | Why here |
 |---|---|---|---|
-| Build | 1 | L2.1–L2.10: exact bytes, hashes, proofs, receipts, signatures, and the structure check. Then L3.3, the calendar | DoKey's record stands on these; its notice dates need the calendar |
+| Build | 1 | L2.1–L2.11: exact bytes, hashes, proofs, receipts, signatures, the structure check and the practice row. Then L3.3, the calendar | DoKey's record stands on these; its notice dates need the calendar |
 | Build | 2 | D0–D7: DoKey, to a pilot in one area | A real product, with a place kept for speech and for reading papers |
 | Model | alongside | S6.1–S6.6: a network, its training, and Shruti Zero on about 100 hours | The skill an AI lab asks for. Training runs wait for hours, so it fits beside the build lane |
 | Model | then | L3.4, L3.6, L4.1, L5, then S3.1–S3.5, S3.9, S3.11 and S3.12, then S6.9–S6.11: Shruti Zero in our own Rust program, limited to what a profile question can be answered with, in the browser | A narrow job is where a small model can be accurate. The browser build is L4.1; number words are L3.4 and L3.6 |
@@ -72,6 +72,8 @@ Do exactly one row of the roadmap: <ID> "<commit title>".
 - Write the commit message from .gitmessage, with the Lesson line and
   "Assisted-by: <tool and model>; explain-back pending".
 - Commit on the current branch. Do not merge and do not push.
+- If a tool, a doc or a rule got in your way, add one line to
+  docs/papercuts.md: tried, expected, happened, fix.
 - Then stop. Do not start the next row.
 - Finish with three questions I should be able to answer about this commit,
   and one input for me to work through by hand.
@@ -133,6 +135,7 @@ Repository `~/lipi`. Public licence MPL-2.0. Everything here must give the same 
 | L2.8 | known-answer vectors shared across languages | `testdata/vectors/` | agreeing without sharing code | · |
 | L2.9 | add an audited Ed25519 signature check | `Cargo.toml`, decision record | a signature proves who, a hash proves what | · |
 | L2.10 | a structure check on every build (deslop-please): no module cycles, no tangles, no field known outside its module, no shallow module, no over-long file or over-wide folder. A report at first; it fails the build from D0 on. Needs `rust-analyzer` added to the pinned toolchain, as its own commit. The allow file starts with one entry, the generated `tables.rs`, with its reason. First run, 2026-11-24: that file was the only finding | `justfile`, `AGENTS.md`, `rust-toolchain.toml` | deep modules, narrow interfaces | · |
+| L2.11 | a practice row with three checks: `just check` passes, only the named files changed, no protected file touched. A new agent or model does it three times before it gets a real row; `progress.md` records which agent did each row and whether it passed first time | `xtask`, `docs/course/practice.md` | test the worker before trusting the work | · |
 
 ## L3. Numbers and checks
 
@@ -235,6 +238,7 @@ Repository `~/Shruti`. Depends on `lipi`. **Order changed 2026-11-22:** S0 and S
 | S3.10 | 8-bit and 4-bit weights, measured (exp) | `model/quant.rs` | size against accuracy | · |
 | S3.11 | rounding, saturation and overflow written into the model format; rescale by shifts only | `model/quant.rs` | why "8-bit" alone is not the same bits everywhere | · |
 | S3.12 | the plain path and the fast path give the same bits, as a self-test that ships | `model/selftest.rs` | a check the user's machine runs | · **NEW** (unpublished for speech) |
+| S3.13 | turn the numbers before rounding them: flip signs, then a Hadamard turn (additions only), so large values are spread evenly and one scale with few bits may be enough. Measured on weights and on the cache between chunks, against one scale per block (exp) | `model/quant.rs` | why rounding hurts most where a few numbers are huge | · |
 
 ## S4. Engine, service and app
 
@@ -425,7 +429,7 @@ Repository `~/aKriti`. Depends on `lipi`. Starts after S6, because it reuses tha
 
 Repository `dokey` (to be created; Rust). One page on it: [projects/dokey.md](projects/dokey.md). **Added 2026-11-22** by Devansh's decision: DoKey is Vinti in miniature and is built before Vinti. Its record is Vinti's log, version 0, and lives in `lipi` as the crate `bahi`.
 
-It needs L2.1 to L2.10 and L3.3 (the calendar, for D2.5) first. It does not need the rest of L1.
+It needs L2.1 to L2.11 and L3.3 (the calendar, for D2.5) first. It does not need the rest of L1.
 
 ## D0. Workshop
 
@@ -434,6 +438,7 @@ It needs L2.1 to L2.10 and L3.3 (the calendar, for D2.5) first. It does not need
 | D0.1 | start the repository: licence, readme, a copy of the constitution | repo root | one rulebook, many repositories | · |
 | D0.2 | workspace, pinned toolchain, lints, justfile, commit hook | repo root | the same checks everywhere | · |
 | D0.3 | use the local `lipi` by path | `Cargo.toml` | sharing a core without publishing it | · |
+| D0.4 | real keys never enter the repository or an agent's session; tests use stand-ins, and one file lists every secret and where it lives | repo root | a key an agent cannot read cannot leak | · |
 
 ## D1. The record (Bahi, version 0, in `lipi`)
 
