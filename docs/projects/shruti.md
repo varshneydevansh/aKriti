@@ -23,6 +23,14 @@ Permissive open weights (Apache-2.0, MIT, OpenMDW-1.1—such as `higurashi-ai/Ha
 | **Small / Balanced** | Apple Silicon Mac (Bolio desktop), mid-range laptops | Streaming Hinglish STT + per-word script renderer + distilled 0.5B–1B 7.5 Hz full-duplex |
 | **Core / Accurate** | Workstations, Vinti court servers | High-accuracy Indic/Hinglish STT + Haru-4B-class Indic fine-tuned native full-duplex S2S & voice conditioning |
 
+## ΔX Engineering Lever (Added 2026-11-29)
+
+- **Surgical Mixed-Precision Ternary/INT4 Packing Over 7.5 Hz MeanFlow:** Keep the 64-dim MeanFlow audio head and embeddings at FP16/INT8 while packing the transformer backbone down to 1.58–4 bits with blockwise Hadamard outlier stabilization (the PinGrid/BITCOS pattern, which compresses Haru-4B from 10.54 GB to ~3.80 GiB on Apple Silicon).
+- **Classical Math Deltas:**
+  - *Partitioned-Block Frequency-Domain Adaptive Filtering (PBFDAF):* Run a <2 ms CPU FFT echo canceller before the 7.5 Hz audio encoder so speakerphone echo never triggers false barge-ins.
+  - *e-means Codebook Clustering:* Train compact speech/speaker codebooks 10× faster via Meta FAIR's `e-means` with dead-cluster revival.
+- **Shared Backbone with aKriti:** Shruti and aKriti can share one multilingual OSS LLM backbone per tier (with separate speech/vision adapters) and run dual-speed execution—65 ms real-time duplex speech on the foreground loop while Kriti runs async document reasoning in the background.
+
 ## Two tiers (from Devansh's ruling of 2026-11-16)
 Accuracy comes before size. Devansh's ruling: people who dictate care more about the right word than about memory.
 

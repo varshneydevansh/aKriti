@@ -67,5 +67,8 @@ Filling about 15 fixed fields from speech needs no large language model. Pattern
 - SMS codes need the sender registered on the telecom registry first: about ₹5,900 and a week. A sole owner can register with a PAN; it does not need the company.
 - The company must be registered, and the privacy notice, terms and grievance officer in place, before the pilot (D7.4).
 
+## Classical Math Delta (Added 2026-11-29)
+- **Sinkhorn–Knopp Optimal Transport for Two-Sided Matching:** Apply capacity-constrained matrix scaling (~20 lines of Rust) over the daily compatibility matrix so popular rooms do not get flooded with 200 unread enquiries while compatible seekers sit unseen.
+
 ## Status
 Nothing built. The first rows it needs are L2.1 to L2.9 and L3.3 in `lipi`. Reviewed 2026-11-24; report: `check-dokey-platform-facts-2026-11-24.md`.

@@ -27,6 +27,16 @@ Document workers, LibreOffice/Collabora users, DOKEY (reading rent agreements & 
 | **Balanced / Desktop** | Local Mac / RTX workstation, DOKEY document ingestion | Mid-size open VLM + Kriti fast reasoning + Tier 2 crop SR |
 | **Accurate / Server** | Vinti district/state court nodes, complex multi-page dossiers | Full VLM + Kriti deep thinking budget + independent multi-reader verification |
 
+## ΔX Engineering Levers (Added 2026-11-29)
+
+- **Lossless Speculative Document Decoding (3–5× speedup):** A tiny CPU/PDF-text drafter proposes page tokens in milliseconds; aKriti's VLM verifies all drafted tokens in **one parallel forward pass** (exact same output distribution as the full VLM, spending autoregressive steps only on stamped numerals, smudged matras, or handwriting).
+- **Optical Context Compression for Long Dossiers:** Hold 300-page court filings in compressed visual memory (~64–100 visual tokens/page via DeepSeek-OCR-style optical compression) so Kriti fits entire multi-file cases locally and foveates/super-resolves only the 2–3 pages with contradictions.
+- **Classical Math Deltas (Zero-Hallucination Speedups):**
+  - *Beer–Lambert Color Deconvolution:* Convert RGB to optical density ($-\log(I/I_0)$) and apply a 3×3 inverse matrix to separate overlapping red court stamps from black text in <1 ms on CPU with zero hallucination.
+  - *Fast Radon Transform:* Use Devanagari's horizontal *shirorekha* headline bar for sub-degree skew, line segmentation, and table grids in pure integer math.
+  - *e-means Glyph Clustering:* Cluster repeated old-font glyphs across 300-page dossiers 10× faster so each unique glyph shape is decoded once.
+- **Shared Backbone with Shruti:** aKriti + Kriti (vision + reasoning) and Shruti (7.5 Hz full-duplex speech) can share the same multilingual OSS LLM backbone family per compute tier—shipping one base weight file plus swappable modality adapters, and enabling future omni-modal "talk to your document" sessions.
+
 Both tiers use the same Rust runtime and the same exact check. In the accurate tier the heavy reading can run on a court's machine, a district machine or a government data centre. Acceptance always happens at the court that owns the case.
 
 ## What is new

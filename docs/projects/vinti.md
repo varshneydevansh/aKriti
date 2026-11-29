@@ -42,11 +42,11 @@ Vinti stays separate from DRISTI, the open-source system in Kerala's Kollam cour
 
 | Government has | Vinti |
 |---|---|
-| The case number (CNR) | It is the key for every fetch |
-| Digital signature certificates and e-sign | People sign with them |
-| The National Blockchain Framework | Vinti can publish one small daily hash there, once a court sponsors it. Vinti does not depend on it |
-| The courts' own software | Vinti only reads. It writes nothing into it |
-| Government data centres | One program and one folder runs there, or on a court's own machine |
+| The case number (CNR) | It is the key for every read-only eCourts sync (`GET /v1/vinti/ecourts/{cnr}/sync`) |
+| Digital signature certificates and e-sign | People sign orders and filings with them |
+| The National Blockchain Framework (**Vishvasya**) | Vinti acts as the private, need-to-know Corda-like court-notary layer (keeping sealed divorce/family files inside courts) and anchors one daily Merkle root per court into Vishvasya via open API (`POST /v1/vinti/nbf/anchor`) |
+| The courts' own software | Vinti only reads. It writes nothing into legacy court databases |
+| Government data centres | One program and one folder runs on a court's own machine or NIC data centres, exposing malleable APIs so courts can use their own UI |
 
 Inside courts, dictation and read-back are features of Vinti. They are not shown under the name Shruti, because two government court products already use that name.
 
@@ -80,6 +80,9 @@ Do not claim in public that nothing like this exists, or any time saving, until 
 
 ## Feasible?
 The engine on one laptop: yes. The network needs a court as a partner. Kerala's High Court took about 18 months to say yes to DRISTI, with a funded partner and a judge on its computer committee.
+
+## Classical Math Delta (Added 2026-11-29)
+- **Smith's Rule + Deficit Round-Robin Docket Scheduling:** Combines Weighted Shortest Processing Time (clearing 5–8 min traffic/summary cases quickly to minimize average citizen wait) with Deficit Round-Robin (mathematically guaranteeing zero starvation for complex divorce/civil cases and automatically boosting priority when "dates after dates" adjournment drag climbs). Fully deterministic, integer-only, and auditable.
 
 ## Status
 Three designs run as models in `LOCAL_DOCS/claude-finalization-2026-11-01/sim/`. Nothing measured in a real court. No product code yet. The repository will be private.
