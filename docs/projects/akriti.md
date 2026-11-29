@@ -1,37 +1,31 @@
 # aKriti
 
-**One page. Updated 2026-11-17.** Detail: [master spec](../master-spec-2026-11.md) §5. Characters: [brand and friends](../brand-and-friends.md).
+**One page. Updated 2026-11-29.** Detail: [master spec](../master-spec-2026-11.md) §5, [restoration contract](../../specs/restoration-contract.md), [Kriti reasoning module](../akriti-kriti-reasoning-action-module.md). Characters: [brand and friends](../brand-and-friends.md).
 
 ## What it is
-It reads Indian documents and shows its evidence for every line. It is built for court files first: stamps over text, rotated pages, mixed scripts, old typed fonts.
+aKriti is a **multi-tier Vision-Language Model (VLM)** with **Kriti** (a thinking/reasoning LLM layer) and **seven specialized visual experts**—built to read, understand, restore, and reason over complex documents, stamps, tables, charts, and Indian court filings from low-compute edge devices (including LibreOffice) up to large compute servers.
 
 ## Who it is for
-LibreOffice users, court registries, banks checking property papers, law firms. Vinti depends on it, so accuracy comes before size.
+Document workers, LibreOffice/Collabora users, DOKEY (reading rent agreements & bills), registries, banks, and **Vinti** (court case-complexity segregation and evidence verification).
 
 ## How it works
 
-1. **Draft.** Anything proposes the text: the PDF's own text layer, a font conversion, or a vision model.
-2. **Check each akshara.** A small integer program compares the claimed letter with the ink and with its look-alike rivals.
-3. **Seven friends measure seven different things.** Page angle, lines, stamps, look-alikes, disagreement, formats, and the checker's score.
-4. **Accept or ask.** Above a threshold with a stated error rate it accepts. Otherwise a person looks.
-5. **Receipt.** Every line gets a small record that anyone can re-check on any computer.
+1. **Pluggable VLM + Adaptive Compute Routing.** Open-weight backbones (chosen later by bake-off across Gemma VLMs, Qwen-VL, Chandra-style OCR/VLMs) sit behind the canonical `aKritiDoc` contract. Fast/low-compute paths handle clean digital pages; **dynamic foveated cropping** zooms high-resolution vision tokens only onto dense text, stamps, matras, or handwriting.
+2. **Kriti (Thinking & Grounded Reasoning).** Adapts its thinking budget per task: zero thinking tokens on simple traffic challans or clean bills; deep structured reasoning for cross-page contradictions, grounded Q&A, chart/table analysis, and LibreOffice edit patches.
+3. **Seven Specialized Friends (Visual Evidence Lenses).** Kagaz (page/layer diff), Rekha (layout/tables/reading order), Mohar (stamps/seals/signatures + stamp-ink isolation), Bindu (Devanagari/numeral rival margins), Phoolu (dates/sections/amount sums), Uljhan (only doubtful spans), and Kriti (grounded reasoning & guidance).
+4. **3-Tier Non-Destructive Restoration & Super-Resolution (Page or Selected Region).** Original scans remain immutable evidence; derived artifacts track full provenance (`input_hash`, `output_hash`):
+   - *Tier 1 (Deterministic, default):* deskew, dewarp, shadow removal, red-stamp ink separation, adaptive contrast.
+   - *Tier 2 (Non-generative Crop SR):* lightweight 2×–4× pixel upscaler on blurry regions/matras, accepted only if entity/sum verification holds.
+   - *Tier 3 (Diffusion-assisted SR, opt-in preview only):* labeled *"assistive preview, not source of truth"* and never auto-accepted in court workflows.
+5. **Dual-Mode Workbench (Reused in Vinti).** Compact Table Mode (speed) + Visual-Crop Review Cards (accuracy with Bindu rivals and Accept/Edit/Reject) + `Blocks / Markdown / Tables / JSON / Kriti Ask / Review`. Vinti reuses the exact viewer and swaps only the right-hand court panel (plain formal labels, no mascots).
 
-## What you see on screen
+## Compute Tiers (Low-Compute Edge to Large Server)
 
-- **Hover a line on the page** and the matching text lights up, and the other way round.
-- **Each block shows its evidence:** what was read, how sure, and which friend doubted it.
-- **Stamps, seals and signatures are outlined,** with what the stamp says and its date where readable.
-- **A doubtful akshara shows its rivals** side by side with the crop from the page.
-- **Rotated and mixed-script areas are marked,** so you see what was turned before reading.
-
-The full screen design is in the [workbench spec](../akriti-workbench-ui-product-spec.md). The viewer is built once here and reused in Vinti, where only the right-hand panel changes.
-
-## Two tiers (from Devansh's ruling of 2026-11-16)
-
-| Tier | Where it runs | What matters most |
+| Tier | Where it runs | Architecture focus |
 |---|---|---|
-| **Accurate** | Vinti, courts, companies | Getting it right. Size comes second |
-| **Small** | LibreOffice, Collabora Office, FilterTube, a phone | Fitting and being fast. Some mistakes are acceptable |
+| **Edge / Small** | LibreOffice, Collabora, FilterTube, phones, old court laptops | Quantized compact VLM + deterministic restoration + foveated region crops |
+| **Balanced / Desktop** | Local Mac / RTX workstation, DOKEY document ingestion | Mid-size open VLM + Kriti fast reasoning + Tier 2 crop SR |
+| **Accurate / Server** | Vinti district/state court nodes, complex multi-page dossiers | Full VLM + Kriti deep thinking budget + independent multi-reader verification |
 
 Both tiers use the same Rust runtime and the same exact check. In the accurate tier the heavy reading can run on a court's machine, a district machine or a government data centre. Acceptance always happens at the court that owns the case.
 

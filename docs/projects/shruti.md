@@ -1,45 +1,27 @@
 # Shruti
 
-**One page. Updated 2026-11-17.** Detail: [master spec](../master-spec-2026-11.md) §4. Characters: Shruti repo `docs/BRAND_AND_FRIENDS.md`.
+**One page. Updated 2026-11-29.** Detail: [master spec](../master-spec-2026-11.md) §4, Shruti repo `docs/BLUEPRINT_2026_11.md` §9. Characters: Shruti repo `docs/BRAND_AND_FRIENDS.md`.
 
 ## What it is
-Shruti is the speech engine. The product built on it is **Bolio** (Devansh, 2026-11-22; defined in the Shruti repository's `BOLIO_PRODUCT_LANE.md`).
+Shruti is a **multi-tier speech foundation family (STT, TTS, and native full-duplex Speech-to-Speech)** for Hindi, English, Hinglish, and Indian languages—spanning low-latency edge devices up to large compute servers. Its consumer product is **Bolio**.
 
-Speech for people who speak Hindi, English and both mixed together. Dictation comes first. Then it reads text aloud, and then it holds a spoken conversation. Later it covers the other Indian languages.
+## How Shruti Stands Out in a Crowded Voice Landscape
 
-## Who it is for
-You first. Then advocates, doctors and anyone who dictates all day in Hinglish. Then LibreOffice users and court staff.
+1. **Native Full-Duplex at 7.5 Hz (Haru-4B Architecture Recipe):** Instead of slow 1-second STT→LLM→TTS cascades or 8-step discrete RVQ loops, Shruti's bidirectional tier adopts **7.5 Hz continuous 24 kHz audio latents + a 1-step MeanFlow MLP head** with element-wise summed user-audio, model-audio, and text streams (3× shorter context, ~65 ms Apple Silicon latency class, natural barge-in and backchannels).
+2. **Zero-Shot Voice Conditioning:** A 3-second to 3-minute clean reference clip sets speaker voice and style, enabling personalized voice replication (with explicit consent and ownership rules).
+3. **Per-Word Hinglish Script & Correction-Cost Optimization:** Writes each word in your preferred Devanagari/Roman mix, supports cross-script type-to-fix (`va` → वार्ष्णेय), and optimizes for minimum user repair time.
+4. **Two-Code Indian Number & Legal Read-Back:** Reads critical numbers in both Hindi words and English digits so confusable pairs (`29` उनतीस vs `39` उनतालीस) cannot slip through in DOKEY or Vinti court orders.
 
-## How it works
+## Open-Weights & Data Policy (Updated 2026-11-29)
+Permissive open weights (Apache-2.0, MIT, OpenMDW-1.1—such as `higurashi-ai/Haru-4B` for bidirectional speech or top open streaming encoders) and open preprocessing tools (such as `Sidon` / `FastDialogueSidon` for turning single-channel Indic recordings into aligned 2-channel duplex pairs) are permitted as declared starting material behind `ShrutiTranscript` and our runtime interfaces. Exact checkpoints are locked later by benchmark measurement.
 
-1. **Hear.** Our own speech model, trained by us from scratch, turns sound into candidate words with scores.
-2. **Decide.** For each stretch of speech Shruti picks the cheapest action for you: write it, show a gap, ask again, or wait.
-3. **Write it your way.** Each word is written in Devanagari or Roman, with your spelling, and can be changed afterwards.
-4. **Check.** Numbers, dates and IDs are checked with rules that already exist in Indian life.
-5. **Fix cheaply.** Type two letters, say it again, or spell it "क से कमल".
+## Compute Tiers (Low-Latency Edge to Large Compute)
 
-## What is new
-
-| New thing | Why it matters |
-|---|---|
-| It aims to reduce your effort to correct, not just the error rate | One wrong name that takes ten seconds to fix is worse than three small slips |
-| Script chosen per word, learned from you | The open model writes no Roman words where people write four in ten |
-| Type-to-fix across scripts | `va` finds वार्ष्णेय |
-| Hindi numbers read back in two codes | उनतीस and उनतालीस (29, 39) cannot be confused |
-| Random spot-checks keep its confidence honest | A word you did not correct is not proof it was right |
-
-## What we write ourselves
-Everything that ships, including the speech model itself. Shruti uses no borrowed model weights. Other people's models are run only in experiments, as a bar to beat.
-
-## Stages
-
-| Stage | You end with |
-|---|---|
-| Hearing (weeks 3–5) | measurements of other models on your own speech, as the bar to beat |
-| Writing your way (5–8) | the renderer and the Hindi numbers table |
-| Your own model | a hearing model you trained and understand |
-| App (after the model) | a Mac app that types into any window; LibreOffice dictation |
-| Speaking (after the hearing model) | read-aloud in our own voice, with numbers that cannot be misheard |
+| Tier | Target Hardware | Capabilities |
+|---|---|---|
+| **Zero / Tiny (Edge)** | Phones, browser/WASM, LibreOffice, DOKEY voice onboarding | Low-latency streaming STT + narrow-grammar field filling + compact 24 kHz TTS |
+| **Small / Balanced** | Apple Silicon Mac (Bolio desktop), mid-range laptops | Streaming Hinglish STT + per-word script renderer + distilled 0.5B–1B 7.5 Hz full-duplex |
+| **Core / Accurate** | Workstations, Vinti court servers | High-accuracy Indic/Hinglish STT + Haru-4B-class Indic fine-tuned native full-duplex S2S & voice conditioning |
 
 ## Two tiers (from Devansh's ruling of 2026-11-16)
 Accuracy comes before size. Devansh's ruling: people who dictate care more about the right word than about memory.
