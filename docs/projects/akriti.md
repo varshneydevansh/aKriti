@@ -1,6 +1,6 @@
 # aKriti
 
-**One page. Updated 2026-11-29.** Detail: [master spec](../master-spec-2026-11.md) §5, [restoration contract](../../specs/restoration-contract.md), [Kriti reasoning module](../akriti-kriti-reasoning-action-module.md). Characters: [brand and friends](../brand-and-friends.md).
+**One page. Updated 2026-11-30.** Detail: [master spec](../master-spec-2026-11.md) §5, [restoration contract](../../specs/restoration-contract.md), [Kriti reasoning module](../akriti-kriti-reasoning-action-module.md). Characters: [brand and friends](../brand-and-friends.md).
 
 ## What it is
 aKriti is a **multi-tier Vision-Language Model (VLM)** with **Kriti** (a thinking/reasoning LLM layer) and **seven specialized visual experts**—built to read, understand, restore, and reason over complex documents, stamps, tables, charts, and Indian court filings from low-compute edge devices (including LibreOffice) up to large compute servers.
@@ -10,8 +10,8 @@ Document workers, LibreOffice/Collabora users, DOKEY (reading rent agreements & 
 
 ## How it works
 
-1. **Pluggable VLM + Adaptive Compute Routing.** Open-weight backbones (chosen later by bake-off across Gemma VLMs, Qwen-VL, Chandra-style OCR/VLMs) sit behind the canonical `aKritiDoc` contract. Fast/low-compute paths handle clean digital pages; **dynamic foveated cropping** zooms high-resolution vision tokens only onto dense text, stamps, matras, or handwriting.
-2. **Kriti (Thinking & Grounded Reasoning).** Adapts its thinking budget per task: zero thinking tokens on simple traffic challans or clean bills; deep structured reasoning for cross-page contradictions, grounded Q&A, chart/table analysis, and LibreOffice edit patches.
+1. **Pluggable VLM + Adaptive Compute Routing.** Open-weight backbones (chosen later by bake-off across Gemma VLMs, Qwen3.5-VL, Xiaomi-Lens-0, Xiaomi-OCR-0, Chandra-style OCR/VLMs) sit behind the canonical `aKritiDoc` contract. Fast/low-compute paths handle clean digital pages; **dynamic foveated cropping** zooms high-resolution vision tokens only onto dense text, stamps, matras, or handwriting.
+2. **Kriti (Thinking & Grounded Reasoning).** Adapts its thinking budget per task: zero thinking tokens on simple traffic challans or clean bills; deep structured reasoning for cross-page contradictions, grounded Q&A, chart/table analysis, and LibreOffice edit patches—including **thinking with visual latents** (`<|mask|>` inside `<think>` traces, as in Xiaomi-Lens-0) so Kriti points to exact page regions while reasoning.
 3. **Seven Specialized Friends (Visual Evidence Lenses).** Kagaz (page/layer diff), Rekha (layout/tables/reading order), Mohar (stamps/seals/signatures + stamp-ink isolation), Bindu (Devanagari/numeral rival margins), Phoolu (dates/sections/amount sums), Uljhan (only doubtful spans), and Kriti (grounded reasoning & guidance).
 4. **3-Tier Non-Destructive Restoration & Super-Resolution (Page or Selected Region).** Original scans remain immutable evidence; derived artifacts track full provenance (`input_hash`, `output_hash`):
    - *Tier 1 (Deterministic, default):* deskew, dewarp, shadow removal, red-stamp ink separation, adaptive contrast.
@@ -23,19 +23,24 @@ Document workers, LibreOffice/Collabora users, DOKEY (reading rent agreements & 
 
 | Tier | Where it runs | Architecture focus |
 |---|---|---|
-| **Edge / Small** | LibreOffice, Collabora, FilterTube, phones, old court laptops | Quantized compact VLM + deterministic restoration + foveated region crops |
-| **Balanced / Desktop** | Local Mac / RTX workstation, DOKEY document ingestion | Mid-size open VLM + Kriti fast reasoning + Tier 2 crop SR |
+| **Edge / Small** | LibreOffice, Collabora, FilterTube, phones, old court laptops | Quantized compact VLM (INT4/INT8 LLM + FP16 mask decoder + 8-bit KV cache) + deterministic restoration + foveated region crops |
+| **Balanced / Desktop** | Local Mac / RTX workstation, DOKEY document ingestion | Mid-size open VLM (e.g., Xiaomi-Lens-0 / Qwen3.5-4B class) + Clipstral 1.24B retrieval + Kriti fast reasoning + Tier 2 crop SR |
 | **Accurate / Server** | Vinti district/state court nodes, complex multi-page dossiers | Full VLM + Kriti deep thinking budget + independent multi-reader verification |
 
-## ΔX Engineering Levers (Added 2026-11-29)
+## ΔX Engineering Levers (Updated 2026-11-30)
 
+- **Xiaomi-Lens-0 Pixel Grounding & Visual-Latent Thinking (`xiaomi-research/Xiaomi-Lens-0`, Apache-2.0, Qwen3.5-4B):** Adds a lightweight pixel-mask decoder directly onto the shared vision encoder's patch grid (no separate SAM encoder) and emits `<bbox>[x1, y1, x2, y2]</bbox><mask><|mask|></mask>` both in final answers and inside `<think>` traces. Because it shares the exact `Qwen3.5-4B` base with Haru-4B and supports LoRA + full mask-decoder fine-tuning, it is a top candidate for Mohar (stamps/seals/signatures), Rekha (table regions), and Kriti visual grounding. For low-compute devices, quantize the 4B LLM (INT4/INT8, e.g., MNN/GGUF) + 8-bit KV cache while keeping the tiny mask decoder in FP16/BF16.
+- **Mistral Multimodal Embed / Clipstral (`mistralai/Mistral-Multimodal-Embed-1B`, 1.24B, Apache-2.0, with GGUF ports like `AtomicChat/Mistral-Multimodal-Embed-1B-GGUF`):** Native-resolution, arbitrary-length multilingual image/video/text embedding model (409M vision + 50M video + 783M text; 59.7 R@1 on 36-language XM3600). Acts as the fast on-prem retrieval and deduplication front-end for 300-page Vinti court dossiers (finding relevant scanned pages before invoking the heavier VLM), DOKEY apartment photo/video search, and FilterTube thumbnail/video filtering.
+- **Harness Adapters for Kriti (`TRL AsyncGRPOTrainer` + `OpenEnv` + `safeagents`, Nov 2026):** Train lightweight RL LoRA adapters directly inside our real shipping harnesses (aKriti Workbench, LibreOffice edit patches, Vinti docket tools, DOKEY agreement flows) with `safeagents`-style guardrails blocking disallowed calls. Hugging Face's Nov 2026 results showed **+16 to +25 pts pass@1 while cutting tool calls 53–73% and tokens ~50%**, and near-orthogonal per-harness LoRAs merge (`combination_type="cat"`, weight `½`) into one **Kriti Super-Adapter**.
+- **10KILOMIND Edge Memory-Bandwidth Levers (Nov 2026):** Small devices are 100% RAM-bandwidth bound, not compute-bound. Apply four proven techniques to aKriti's edge runtime: (1) **8-bit per-head KV cache** (4× less KV traffic at ~0.03 ppl loss), (2) **precomputed system-prompt KV cache + prefill-while-typing** for instant Kriti Ask responses, (3) **vocabulary output-head pruning** (strip non-Indic/non-English tokens to cut ~39% of output-layer reads), and (4) **25% MoE expert pruning** when deploying MoE checkpoints on 8 GB edge RAM.
+- **Cartesia H-Net Byte-Level Dynamic Chunking (Oct 2026):** 2-stage byte H-Net (3.67B) matched an 11T-token BPE model in ~1T tokens (>10× efficiency), with **Hindi showing the #1 compression gain over BPE**, and extends to 2D vision chunking. Tracked as our long-term tokenizer-free research path for Indic documents where BPE fragments Devanagari matras.
 - **Lossless Speculative Document Decoding (3–5× speedup):** A tiny CPU/PDF-text drafter proposes page tokens in milliseconds; aKriti's VLM verifies all drafted tokens in **one parallel forward pass** (exact same output distribution as the full VLM, spending autoregressive steps only on stamped numerals, smudged matras, or handwriting).
 - **Optical Context Compression for Long Dossiers:** Hold 300-page court filings in compressed visual memory (~64–100 visual tokens/page via DeepSeek-OCR-style optical compression) so Kriti fits entire multi-file cases locally and foveates/super-resolves only the 2–3 pages with contradictions.
 - **Classical Math Deltas (Zero-Hallucination Speedups):**
   - *Beer–Lambert Color Deconvolution:* Convert RGB to optical density ($-\log(I/I_0)$) and apply a 3×3 inverse matrix to separate overlapping red court stamps from black text in <1 ms on CPU with zero hallucination.
   - *Fast Radon Transform:* Use Devanagari's horizontal *shirorekha* headline bar for sub-degree skew, line segmentation, and table grids in pure integer math.
   - *e-means Glyph Clustering:* Cluster repeated old-font glyphs across 300-page dossiers 10× faster so each unique glyph shape is decoded once.
-- **Shared Backbone with Shruti:** aKriti + Kriti (vision + reasoning) and Shruti (7.5 Hz full-duplex speech) can share the same multilingual OSS LLM backbone family per compute tier—shipping one base weight file plus swappable modality adapters, and enabling future omni-modal "talk to your document" sessions.
+- **Shared Qwen3.5-4B Backbone Family with Shruti:** Both **Xiaomi-Lens-0** (aKriti pixel grounding + visual reasoning) and **Haru-4B** (Shruti 7.5 Hz full-duplex speech) derive from Apache-2.0 `Qwen3.5-4B`. Sharing one multilingual OSS LLM backbone family per compute tier lets us ship swappable modality adapters and enables future omni-modal "talk to your document" sessions.
 
 Both tiers use the same Rust runtime and the same exact check. In the accurate tier the heavy reading can run on a court's machine, a district machine or a government data centre. Acceptance always happens at the court that owns the case.
 

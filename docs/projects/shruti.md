@@ -1,6 +1,6 @@
 # Shruti
 
-**One page. Updated 2026-11-29.** Detail: [master spec](../master-spec-2026-11.md) §4, Shruti repo `docs/BLUEPRINT_2026_11.md` §9. Characters: Shruti repo `docs/BRAND_AND_FRIENDS.md`.
+**One page. Updated 2026-11-30.** Detail: [master spec](../master-spec-2026-11.md) §4, Shruti repo `docs/BLUEPRINT_2026_11.md` §9. Characters: Shruti repo `docs/BRAND_AND_FRIENDS.md`.
 
 ## What it is
 Shruti is a **multi-tier speech foundation family (STT, TTS, and native full-duplex Speech-to-Speech)** for Hindi, English, Hinglish, and Indian languages—spanning low-latency edge devices up to large compute servers. Its consumer product is **Bolio**.
@@ -8,9 +8,10 @@ Shruti is a **multi-tier speech foundation family (STT, TTS, and native full-dup
 ## How Shruti Stands Out in a Crowded Voice Landscape
 
 1. **Native Full-Duplex at 7.5 Hz (Haru-4B Architecture Recipe):** Instead of slow 1-second STT→LLM→TTS cascades or 8-step discrete RVQ loops, Shruti's bidirectional tier adopts **7.5 Hz continuous 24 kHz audio latents + a 1-step MeanFlow MLP head** with element-wise summed user-audio, model-audio, and text streams (3× shorter context, ~65 ms Apple Silicon latency class, natural barge-in and backchannels).
-2. **Zero-Shot Voice Conditioning:** A 3-second to 3-minute clean reference clip sets speaker voice and style, enabling personalized voice replication (with explicit consent and ownership rules).
-3. **Per-Word Hinglish Script & Correction-Cost Optimization:** Writes each word in your preferred Devanagari/Roman mix, supports cross-script type-to-fix (`va` → वार्ष्णेय), and optimizes for minimum user repair time.
-4. **Two-Code Indian Number & Legal Read-Back:** Reads critical numbers in both Hindi words and English digits so confusable pairs (`29` उनतीस vs `39` उनतालीस) cannot slip through in DOKEY or Vinti court orders.
+2. **Dual-Brain Foreground/Background Execution (Qwen-Audio-3.1-Live Pattern, Built Open):** Adopt the two-speed collaboration pattern popularized by Qwen-Audio-3.1-Live using our own open stack: **Shruti (Haru-4B 7.5 Hz)** runs the foreground real-time voice loop (intent, turn-taking, natural speech, barge-in) while **Kriti / Vinti / DOKEY** runs slow reasoning, document lookup, and tool calls concurrently in the background—supporting both *Client Mode* (host app owns state/tools and pushes results to Shruti) and *Responses Mode* (Shruti orchestrates Kriti directly).
+3. **Zero-Shot Voice Conditioning:** A 3-second to 3-minute clean reference clip sets speaker voice and style, enabling personalized voice replication (with explicit consent and ownership rules).
+4. **Per-Word Hinglish Script & Correction-Cost Optimization:** Writes each word in your preferred Devanagari/Roman mix, supports cross-script type-to-fix (`va` → वार्ष्णेय), and optimizes for minimum user repair time.
+5. **Two-Code Indian Number & Legal Read-Back:** Reads critical numbers in both Hindi words and English digits so confusable pairs (`29` उनतीस vs `39` उनतालीस) cannot slip through in DOKEY or Vinti court orders.
 
 ## Open-Weights & Data Policy (Updated 2026-11-29)
 Permissive open weights (Apache-2.0, MIT, OpenMDW-1.1—such as `higurashi-ai/Haru-4B` for bidirectional speech or top open streaming encoders) and open preprocessing tools (such as `Sidon` / `FastDialogueSidon` for turning single-channel Indic recordings into aligned 2-channel duplex pairs) are permitted as declared starting material behind `ShrutiTranscript` and our runtime interfaces. Exact checkpoints are locked later by benchmark measurement.
@@ -23,13 +24,15 @@ Permissive open weights (Apache-2.0, MIT, OpenMDW-1.1—such as `higurashi-ai/Ha
 | **Small / Balanced** | Apple Silicon Mac (Bolio desktop), mid-range laptops | Streaming Hinglish STT + per-word script renderer + distilled 0.5B–1B 7.5 Hz full-duplex |
 | **Core / Accurate** | Workstations, Vinti court servers | High-accuracy Indic/Hinglish STT + Haru-4B-class Indic fine-tuned native full-duplex S2S & voice conditioning |
 
-## ΔX Engineering Lever (Added 2026-11-29)
+## ΔX Engineering Lever (Updated 2026-11-30)
 
 - **Surgical Mixed-Precision Ternary/INT4 Packing Over 7.5 Hz MeanFlow:** Keep the 64-dim MeanFlow audio head and embeddings at FP16/INT8 while packing the transformer backbone down to 1.58–4 bits with blockwise Hadamard outlier stabilization (the PinGrid/BITCOS pattern, which compresses Haru-4B from 10.54 GB to ~3.80 GiB on Apple Silicon).
+- **10KILOMIND Memory-Bandwidth Levers (Nov 2026):** Apply RAM-bandwidth optimizations to edge Shruti deployments: **8-bit per-head KV cache** (4× less KV traffic at ~0.03 ppl cost), **precomputed system-prompt KV cache** for zero-lag session start, and **vocabulary output-head pruning** (cutting ~39% of output-layer reads by keeping only Indic/English + control tokens on edge devices).
+- **Cartesia H-Net Byte-Level Dynamic Chunking (Oct 2026):** Supersedes the earlier Nov 23 skepticism below: Cartesia's 2-stage byte H-Net (3.67B) matched an 11T-token BPE model in ~1T tokens (>10× efficiency), with **Hindi as the #1 compression win over BPE**, and extends to audio chunking—making learned dynamic chunking a live future research track alongside aksharas.
 - **Classical Math Deltas:**
   - *Partitioned-Block Frequency-Domain Adaptive Filtering (PBFDAF):* Run a <2 ms CPU FFT echo canceller before the 7.5 Hz audio encoder so speakerphone echo never triggers false barge-ins.
   - *e-means Codebook Clustering:* Train compact speech/speaker codebooks 10× faster via Meta FAIR's `e-means` with dead-cluster revival.
-- **Shared Backbone with aKriti:** Shruti and aKriti can share one multilingual OSS LLM backbone per tier (with separate speech/vision adapters) and run dual-speed execution—65 ms real-time duplex speech on the foreground loop while Kriti runs async document reasoning in the background.
+- **Shared Qwen3.5-4B Backbone Family with aKriti:** Haru-4B (Shruti full-duplex speech) and Xiaomi-Lens-0 (aKriti pixel grounding + visual reasoning) both derive from Apache-2.0 `Qwen3.5-4B`, enabling shared base weights with swappable adapters and dual-speed foreground-voice + background-Kriti execution.
 
 ## Two tiers (from Devansh's ruling of 2026-11-16)
 Accuracy comes before size. Devansh's ruling: people who dictate care more about the right word than about memory.
