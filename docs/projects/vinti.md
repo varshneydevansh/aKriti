@@ -1,6 +1,6 @@
 # Vinti
 
-**One page. Updated 2026-11-17.** The full design: [vinti-architecture.md](vinti-architecture.md). Where the master spec §6 differs, the design page wins. Characters: [brand and friends](../brand-and-friends.md).
+**One page. Updated 2026-12-01.** **Status: Parked** (behind DOKEY, aKriti, and Shruti; private/proprietary repo). The full design: [vinti-architecture.md](vinti-architecture.md). Where the master spec §6 differs, the design page wins. Characters: [brand and friends](../brand-and-friends.md).
 
 ## What it is
 Vinti pre-processes cases for courts, the way a compiler pre-processes a program. It reads each case once, works out how much work is left and what the case is waiting for, and proposes lanes and lists. The court decides. Vinti never judges a case and never scores a person.
@@ -13,8 +13,8 @@ Vinti pre-processes cases for courts, the way a compiler pre-processes a program
 
 | Step | What happens |
 |---|---|
-| 1. Fetch | Read-only connectors pull papers and case details from the court's own systems, keyed by the case number (CNR) |
-| 2. Read | A person types each value and aKriti reads the same field from the page. aKriti can only say "these differ" |
+| 1. Fetch | Read-only connectors pull papers and case details from the court's own systems via an async, idempotent outbox keyed by CNR; raw signed responses are logged as immutable inputs for deterministic replay |
+| 2. Read & Verify | Upstream, `aKriti-Courts` extracts layout, stamps, tables, and complexity factors with pixel masks; at the final notary-field step, a clerk's typed entry is checked against aKriti's read and aKriti can only flag `"these differ"` (never auto-overwrite a court record) |
 | 3. Case sheet | One small typed record per case. Every field says where it came from and how it is known |
 | 4. Four passes | Work left in judge-minutes; ready or not; groups; defects |
 | 5. Plan | Every case keeps a firm date. A diary books the judge's sitting minutes and proposes the list five working days ahead |
@@ -42,13 +42,13 @@ Vinti stays separate from DRISTI, the open-source system in Kerala's Kollam cour
 
 | Government has | Vinti |
 |---|---|
-| The case number (CNR) | It is the key for every read-only eCourts sync (`GET /v1/vinti/ecourts/{cnr}/sync`) |
+| The case number (CNR) | It is the key for every read-only eCourts sync (`GET /v1/vinti/ecourts/{cnr}/sync`), queued asynchronously with raw signed responses logged for replay |
 | Digital signature certificates and e-sign | People sign orders and filings with them |
-| The National Blockchain Framework (**Vishvasya**) | Vinti acts as the private, need-to-know Corda-like court-notary layer (keeping sealed divorce/family files inside courts) and anchors one daily Merkle root per court into Vishvasya via open API (`POST /v1/vinti/nbf/anchor`) |
+| The National Blockchain Framework (**Vishvasya**) | Vinti acts as the private, need-to-know Corda-like court-notary layer (keeping sealed divorce/family files inside courts) and anchors one daily Merkle root per court into Vishvasya via an idempotent async outbox (`POST /v1/vinti/nbf/anchor`) |
 | The courts' own software | Vinti only reads. It writes nothing into legacy court databases |
 | Government data centres | One program and one folder runs on a court's own machine or NIC data centres, exposing malleable APIs so courts can use their own UI |
 
-Inside courts, dictation and read-back are features of Vinti. They are not shown under the name Shruti, because two government court products already use that name.
+Inside courts, dictation and read-back are features of Vinti (pure Lane 2A ASR only for evidentiary records; zero emotion reading or paralinguistic tagging). They are not shown under the name Shruti, because two government court products already use that name.
 
 ## What we write ourselves
 Everything, in Rust (decision arch-0006): the engine, the log, the file store, the rules, the network and the screens. Cryptography comes from an audited library. The court's own web server is the door to the network.
@@ -81,8 +81,8 @@ Do not claim in public that nothing like this exists, or any time saving, until 
 ## Feasible?
 The engine on one laptop: yes. The network needs a court as a partner. Kerala's High Court took about 18 months to say yes to DRISTI, with a funded partner and a judge on its computer committee.
 
-## Classical Math Delta (Added 2026-11-29)
-- **Smith's Rule + Deficit Round-Robin Docket Scheduling:** Combines Weighted Shortest Processing Time (clearing 5–8 min traffic/summary cases quickly to minimize average citizen wait) with Deficit Round-Robin (mathematically guaranteeing zero starvation for complex divorce/civil cases and automatically boosting priority when "dates after dates" adjournment drag climbs). Fully deterministic, integer-only, and auditable.
+## Classical Math Delta (Updated 2026-12-01)
+- **Smith's Rule + Deficit Round-Robin Docket Scheduling:** Combines Weighted Shortest Processing Time (using exact cross-multiplied integer comparisons `w1 * t2 > w2 * t1`—zero floats—to clear 5–8 min traffic/summary cases quickly) with Deficit Round-Robin (mathematically guaranteeing zero starvation for complex divorce/civil cases and boosting priority when "dates after dates" adjournment drag climbs). Fully deterministic, integer-only, and auditable.
 
 ## Status
-Three designs run as models in `LOCAL_DOCS/claude-finalization-2026-11-01/sim/`. Nothing measured in a real court. No product code yet. The repository will be private.
+Parked until DOKEY, aKriti, and Shruti exist. Three designs run as models in `LOCAL_DOCS/claude-finalization-2026-11-01/sim/`. Nothing measured in a real court. No product code yet. Private/proprietary repository.

@@ -30,19 +30,19 @@ What DoKey does not rehearse: courts, the network between nodes, and reading pap
 6. **Leave.** Notice is an entry with its date. The record shows who agreed to what, and when.
 
 ## What is ours, and what is borrowed
-- **Ours, in Rust:** the record, the matching, the splits, the server and its pages.
-- **Borrowed, as agreed for all projects:** an audited cryptography library, the host's web server in front, the phone's browser.
-- **Two outside services in version 1:** sending the sign-in code, and the browser's own push service for notifications. No Firebase kit and no rented file store.
-- **The pilot is a web app** added to the home screen. A Play Store listing, a thin shell around the same pages, follows going live (D7.6).
-- **The record lives in `lipi`** as the crate `bahi`, in public, because anyone must be able to check a receipt.
+- **Visibility:** Private / proprietary repository (`dokey`), sharing the public open-source `lipi` (`bahi`) receipt core.
+- **Ours, in Rust:** the record (`bahi`), the matching, the splits, and the API server.
+- **Borrowed, as agreed for all projects:** an audited cryptography library, reverse proxy / TLS terminator in front, and thin client shell (Kotlin/Swift + `UniFFI` or PWA + Rust-to-WASM for offline verification).
+- **Two outside services in version 1:** sending the sign-in code, and push notifications. No Firebase kit and no rented file store.
+- **Offline Aadhaar QR lifecycle:** UIDAI RSA-2048 QR parsing and rotating X.509 cert bundles live inside `dokey` (outside `lipi`'s 1,000-line integer verifier kernel), and each signed DOKEY record pins the UIDAI cert SHA-256 hash so historical verifications pass deterministic replay.
 
 ## Where Shruti and aKriti come in
-Neither exists yet, so version 1 does not wait for them.
+DOKEY v1 ships **text/tap-first** (never blocked on Shruti or aKriti). Both plug in behind `ShrutiTranscript` and `aKritiDoc` in v1.1:
 
-| | Version 1 | Later |
+| | Version 1 (Ships First) | Version 1.1+ |
 |---|---|---|
-| Speaking your profile | The phone keyboard's own voice typing | Shruti hears Hinglish and fills each field for you to confirm (D8.1). This is Shruti's first real use: a small model limited to what each question can be answered with |
-| Proving who you are | A sign-in code by SMS, and Aadhaar's signed QR checked offline, with the card's phone digits matched to the number that signed in (D6.6 to D6.8) | aKriti reads a rent agreement or a bill (D8.2) |
+| Speaking your profile | Text/tap + OS keyboard voice typing | Shruti hears Hinglish and fills each field for you to confirm (D8.1) |
+| Proving who you are & reading leases | SMS sign-in code + offline Aadhaar QR check (cert hash pinned in receipt) | aKriti reads rent agreements, bills, and apartment photos (D8.2) |
 
 Filling about 15 fixed fields from speech needs no large language model. Patterns and our own number and time readers are enough.
 
@@ -67,8 +67,8 @@ Filling about 15 fixed fields from speech needs no large language model. Pattern
 - SMS codes need the sender registered on the telecom registry first: about ₹5,900 and a week. A sole owner can register with a PAN; it does not need the company.
 - The company must be registered, and the privacy notice, terms and grievance officer in place, before the pilot (D7.4).
 
-## Classical Math Delta (Added 2026-11-29)
-- **Sinkhorn–Knopp Optimal Transport for Two-Sided Matching:** Apply capacity-constrained matrix scaling (~20 lines of Rust) over the daily compatibility matrix so popular rooms do not get flooded with 200 unread enquiries while compatible seekers sit unseen.
+## Classical Math Delta (Updated 2026-12-01)
+- **Sinkhorn–Knopp Optimal Transport for Two-Sided Matching:** Apply capacity-constrained matrix scaling (~20 lines of Rust) over the daily compatibility matrix so popular rooms do not get flooded with 200 unread enquiries while compatible seekers sit unseen. Runs *outside* `lipi`'s hashed determinism zone; only the resulting discrete integer match IDs enter the signed log.
 
 ## Status
-Nothing built. The first rows it needs are L2.1 to L2.9 and L3.3 in `lipi`. Reviewed 2026-11-24; report: `check-dokey-platform-facts-2026-11-24.md`.
+Updated 2026-12-01. Nothing built yet. The first rows it needs are L2.1 to L2.9 and L3.3 in `lipi`. Private/proprietary repository.
