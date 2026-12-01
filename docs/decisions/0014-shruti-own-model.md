@@ -1,6 +1,8 @@
 # 0014: How Shruti gets its own hearing model
 
-**Date:** 2026-11-11. **Status:** proposed, awaiting Devansh. **Debate:** LOCAL_DOCS/claude-finalization-2026-11-01/debate/shruti-own-model/
+> **[SUPERSEDED 2026-11-29]** Superseded by `lipi/CONSTITUTION.md` Art. 20 (permissive open weights under Apache-2.0, MIT, and OpenMDW-1.1 are permitted for both `aKriti` and `Shruti` behind canonical contracts) and `Shruti/docs/BLUEPRINT_2026_11.md` §9. Kept for historical record.
+
+**Date:** 2026-11-11. **Status:** superseded. **Debate:** LOCAL_DOCS/claude-finalization-2026-11-01/debate/shruti-own-model/
 
 ## The question
 Shruti may ship no borrowed model weights (ADR-0004), so how does one person with a Mac and about 117 L4 hours a month train a hearing model for Hindi, English and Hinglish from nothing? In what order do the three proposed methods come, and how well will the result hear?
