@@ -27,11 +27,13 @@ Permissive open weights (Apache-2.0, MIT, OpenMDW-1.1—such as `higurashi-ai/Ha
 | **Balanced / Desktop** | Apple Silicon Mac (Bolio desktop), mid-range laptops | Streaming Hinglish STT + per-word script renderer + 15-min personal LoRA + distilled 0.5B–1B 7.5 Hz full-duplex |
 | **Accurate / Server** | Workstations, Vinti court servers | High-accuracy Indic/Hinglish STT + Haru-4B-class Indic fine-tuned native full-duplex S2S & voice conditioning |
 
-## ΔX Engineering Levers (Updated 2026-12-01)
+## ΔX Engineering Levers (Updated 2026-12-02)
 
+- **Unified Local Backbone Candidate (`Gemma 4 E2B/E4B/12B` vs `Qwen3.5-4B`):** With `Qwen4-Max` API-only, **Gemma 4 (`E2B`/`E4B`/`12B`, Apache-2.0)** is the primary unified VLM+Audio candidate (native audio + vision on `E2B`/`E4B`/`12B`; encoder-free unified `12B` runs in 16 GB unified memory). Run a 1-day Hindi/Hinglish token-fertility and ASR bake-off against `Qwen3.5-4B` (`Haru-4B`) before locking the local tokenizer, keeping `lipi-core` strictly UTF-8 model-agnostic.
+- **Our Own System-One Jev Head (`0 Decode Steps`, Apache-2.0 Clean):** Generalize the `DuplexJev` single-forward-pass pattern into our own Apache-2.0 decision head across **both** Shruti (turn-taking, barge-in, script-switch, Kriti routing—zero ESD emotion data) and aKriti (page triage + Voice-to-Mask target selection).
+- **NVIDIA AutoFA Eval Harness & Plato's Key Warm-Starts:** Use [NVIDIA AutoFA](https://github.com/NVIDIA/AutoFA) (Apache-2.0 code) to mine failed Hinglish/court eval rollouts into reusable Python regression detectors. Treat Stanford Hazy Research's closed-form orthogonal rotation (*Plato's Key*) strictly as a cheap warm-start diagnostic for mid-layer encoder alignment—never shipped raw in production.
 - **10KILOMIND Memory-Bandwidth Levers (Nov 2026):** Apply **8-bit per-head KV cache** (4× less KV traffic), **precomputed system-prompt KV cache** for zero-lag start, and **vocabulary output-head pruning** (~39% fewer output-layer reads on edge devices).
 - **PBFDAF Echo Cancellation (<2 ms CPU):** Partitioned-block frequency-domain adaptive filtering before the audio encoder so speakerphone playback never triggers false barge-ins.
-- **Shared Qwen3.5-4B Backbone Family with aKriti:** `Haru-4B` (Shruti full-duplex speech), `DuplexJev` (System-One audio connector), and `Xiaomi-Lens-0` (aKriti pixel grounding) share the `Qwen3.5-4B` family—enabling dual-speed foreground-voice + background-Kriti execution and direct **Voice-to-Mask** audio-visual grounding without ASR→text decoding.
 
 ## R&D Backlog (Deferred — Post-v1)
 Explicitly parked until Lane 2A dictation + personal LoRA ships and passes real Hinglish benchmarks:
