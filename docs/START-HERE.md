@@ -36,18 +36,17 @@ The projects apply that idea to sound, to paper, to flatmate agreements, and to 
 
 ## Order
 
-Changed 2026-12-01: Build DOKEY (centralized agreement pilot) + aKriti VLM first (since aKriti and Shruti share the same multilingual OSS backbone family), then Shruti, while Vinti stays parked until both engines exist.
+Changed 2026-12-03: Build **`aKriti` first** (alongside `lipi-core`) so Devansh learns VLM/LLM engineering deeply on real documents before building `Shruti` (voice). **DOKEY** and cross-device **Bolio** dictation are parked for now; **Vinti** remains parked until both engines exist.
 
-1. **Shared core** (`lipi`): exact bytes, hashes, receipts and signatures.
-2. **DOKEY:** a flatmate app where every agreement is on a signed record (Vinti in miniature; v1 ships text/tap-first). See [projects/dokey.md](projects/dokey.md).
-3. **aKriti (VLM + Kriti):** pixel-grounded document/image VLM, deterministic Tier 1–2 restoration, workbench, and `aKriti-Courts` / `aKriti-DOKEY` adapters.
-4. **Shruti (Bolio):** streaming Indic/Hinglish dictation + 15-min personal LoRA (Lane 2A) first, then 7.5 Hz full-duplex (Lane 2B) sharing the same backbone family.
-5. **Vinti is parked** until aKriti and Shruti exist. It reuses DOKEY's signed record (`bahi`) and `aKriti-Courts`.
+1. **Shared core (`lipi`):** exact bytes, 22-script aksharas, hashes, receipts, and Ed25519 signatures.
+2. **aKriti (VLM + Kriti, active focus):** server-first **`Gemma 4 26B-A4B`** (Apache-2.0, 550M ViT, 256K `p-RoPE` context, ~3.8B active) + coarse-to-fine foveated crops & `Lens-0` `V⁰` pixel masks + `System-One Jev` router + deterministic Tier 1–2 restoration + ChatGPT/`datalab.to`-style Workbench UI.
+3. **Shruti (Bolio):** streaming Indic/Hinglish dictation + 15-min personal LoRA (Lane 2A) first, then 7.5 Hz full-duplex (Lane 2B) once `aKriti` is running.
+4. **DOKEY & Vinti (parked):** DOKEY (flatmate agreements) and Vinti (court notary network) resume on top of `lipi` + `aKriti` + `Shruti`.
 
 ## How they join
 
 - Shruti and aKriti are each a **library**, a **local service** and an **app**. Anything can call them: LibreOffice, a phone app, DOKEY, or Vinti.
-- Both produce a **`lipi` receipt**: attested input/weight/adapter hashes, raw ML output, deterministic checker verdict, and SHA-256 signature.
+- Both produce a **`lipi` receipt**: attested input/weight/adapter hashes, raw ML output, deterministic checker verdict, and SHA-256/Ed25519 signature.
 - **aKriti's viewer is built once** and reused in Vinti. Only the right-hand panel changes.
 - Each lives in its own repository: `lipi`, `aKriti`, and `Shruti` are public (Apache-2.0); `DOKEY` and `Vinti` are private.
 
@@ -56,18 +55,17 @@ Changed 2026-12-01: Build DOKEY (centralized agreement pilot) + aKriti VLM first
 - Nothing of ours is measured in the field. Four small tests ran on synthetic inputs.
 - Three Vinti designs were run as models. The court model overstated its gains, and the design was corrected.
 - No user of any product has been asked yet.
-- Architecture docs were cross-validated and reconciled on 2026-12-01 before starting Stage 1 code.
+- Architecture docs were cross-validated and reconciled on 2026-12-03 (`aKriti`-first focus, `Gemma 4 26B-A4B` primary base) before starting Stage 1 code.
 
 ## Where to read next
 
 | If you want | Read |
 |---|---|
-| One page on each project | [projects/dokey.md](projects/dokey.md), [projects/akriti.md](projects/akriti.md), [projects/shruti.md](projects/shruti.md), [projects/vinti.md](projects/vinti.md) |
+| One page on each project | [projects/akriti.md](projects/akriti.md), [projects/vinti.md](projects/vinti.md), [projects/dokey.md](projects/dokey.md), [projects/shruti.md](projects/shruti.md) |
 | Vinti's full design | [projects/vinti-architecture.md](projects/vinti-architecture.md) |
 | What Devansh has decided, with dates | [decisions/README.md](decisions/README.md) |
-| Every stage and commit, with what is done | [roadmap.md](roadmap.md) |
-| How the products are layered and how the APIs work | [build-plan.md](build-plan.md) |
-| The rules for writing code | `lipi/CONSTITUTION.md` (canonical) |
+| Active documentation index | [README.md](README.md) |
+| The rules for writing code | `lipi/CONSTITUTION.md` (canonical) and `lipi/STATE.md` |
 | The full reasoning, corrections and killed ideas | [master-spec-2026-11.md](master-spec-2026-11.md) |
 | The characters and their jobs | [brand-and-friends.md](brand-and-friends.md) |
 | Every data set and idea we use, with its source | [credits.md](credits.md) |

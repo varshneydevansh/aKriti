@@ -19,6 +19,13 @@ Document workers, LibreOffice/Collabora users, DOKEY (reading rent agreements & 
 5. **Two-Zone Determinism Boundary (`lipi` Art. 9 & 22).** Neural VLM proposals run in Zone 2 (floating-point GPU/NPU/CPU allowed) and cross into Zone 1 (`lipi-core` integer verifier & signed SHA-256/Ed25519 receipts) only after canonical normalization with pinned `model_id`, `adapter_hash`, `input_hash`, and `output_hash`. Acceptance always happens at the court or owner node.
 6. **Dual-Mode Workbench (Reused in Vinti).** Compact Table Mode (speed) + Visual-Crop Review Cards (accuracy with Bindu rivals and Accept/Edit/Reject) + `Blocks / Markdown / Tables / JSON / Kriti Ask / Review`. Vinti reuses the exact viewer and swaps only the right-hand court panel (plain formal labels, no mascots).
 
+## Locked 2026-12-03 Architecture Direction ("Speedy Gonzales" Server-First)
+
+- **Primary Backbone:** **Gemma 4 `26B-A4B`** (Apache-2.0, ~3.8B active MoE, 550M ViT with native `70–1120` adaptive visual token budgets, 256K `p-RoPE` context, 140+ languages; `Gemma 4 31B` dense as optional heavy-server upgrade). Avoids Chinese-weight procurement friction in Indian courts while keeping 4B-class decode speed.
+- **Coarse-to-Fine Foveated + `Lens-0` Grounding:** Pass 1 runs the full page at `70–140` tokens + `System-One Jev` router (`0` decode steps) to locate target regions; Pass 2 crops the target `(x1, y1, x2, y2)` at full resolution through the 550M ViT + `Lens-0` `V⁰` mask decoder and maps the `<|mask|>` coordinates back to page pixels.
+- **Interactive UI (ChatGPT + `datalab.to` style):** Attach images, multi-page PDFs, DOCX, or XLSX (extracting embedded images/charts/tables), click any stamp/chart/text span, and query with pixel-grounded answers. Enforces game-feel UX (`coyote time`, `hitstop`, `impact frame`, `perceived latency`, `optimistic UI`, `graceful degradation`, `progressive disclosure`, `information scent`) and strict systems invariants (`liveness`, `deadlock freedom`, `linearizability`, and **no `vacuously true` verification passes** — empty extractions must explicitly assert `count > 0` or `empty_page`).
+- **Data & Training Loop:** Colab credits for Stage 1–2 (`60-page` real Indian court scan eval set, `AIKosh` datasets checked per-license, `SynthVision` rank-64 LoRA + `PocketRL` 84%-less-VRAM RLVR, `AutoFA` failure detectors). `Chariot Indic Shift` (Apache-2.0, 10-Brahmic-script reversible tokenizer) reserved for future from-scratch small Indic models.
+
 ## Compute Tiers (3 Standardized Tiers)
 
 | Tier | Where it runs | Architecture focus |
