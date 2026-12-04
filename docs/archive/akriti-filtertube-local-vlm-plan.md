@@ -188,3 +188,26 @@ flowchart TD
 ## Research References
 
 This doc is connected to the numbered research bibliography in `docs/akriti-research-reference-index.md`. Those references are engineering anchors for aKriti-owned implementation; they are not product dependencies. Only open weights may enter model lineage, and only with manifest provenance.
+
+## 12. Owner note (2026-11-19): words and feelings inside thumbnails
+
+Upcoming work, requested by the owner. Today FilterTube matches blocked words against titles,
+descriptions and channel names only. Thumbnails often carry the real hook as burned-in text or as an
+emotion, e.g. a card whose title never says "AI" but whose thumbnail reads "AI CAN'T SOLVE THIS".
+
+Two local capabilities, both on-device, nothing sent to a server:
+
+1. **Thumbnail text (OCR) → the same keyword rules.** Read the large burned-in text on a thumbnail and
+   run it through the user's existing keyword list (exact / partial / derived words), so a blocked word
+   hides the card even when it only appears in the image. Reason shown to the user:
+   `Found in: the thumbnail text`.
+2. **Feelings and harm cues → "feeling" rules.** Let a parent block feelings, not just words: e.g.
+   "scary", "harm", "violence", "distress", shock-face clickbait. A small image classifier scores the
+   thumbnail for these cues; a rule hides the card above a threshold, and a Kids profile can use a
+   stricter threshold. Reason shown: `Looks scary` (never a raw score).
+
+Constraints: runs locally (WebGPU/ONNX/WASM in the extension, on-device in the apps); thumbnails are
+already downloaded by the page, so no extra network; results cached per video id; a parent can see
+and undo every hide in "What Uljhan tried today"; text matching reuses FilterTube's keyword engine
+rather than a second matcher. Ties into §2 (thumbnail category filter, title+thumbnail semantic score)
+and §5 (rule engine).

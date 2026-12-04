@@ -485,3 +485,82 @@ Measure missing-evidence failures, option-set sensitivity, critical accepted err
 Shruti stays ASR first: Zero unseen-audio evaluation -> fixed bounded Tiny -> profiling/INT8 -> optional selective repair. TTS/full-duplex/general decisions must not block it. Document-VLM and complementary CPU-reader controls may proceed in parallel; no universal model or complete OCR stack blocks all VLM work.
 
 Documentation only: no execution, migration, model selection, benchmark, artifact approval or training.
+
+## 2026-11-05 Research Decision Note: Blueprint, Corrections and Pending Ownership Amendment
+
+Blueprint: [aKriti · Vinti · Shruti blueprint](akriti-vinti-shruti-blueprint-2026-11.md). Evidence is local in `LOCAL_DOCS/claude-finalization-2026-11-01/evidence/`. Everything here is a planning or research entry, not an implemented feature.
+
+**Shared pattern adopted for planning:** cheap proposer → small exact verifier → expensive model only on failures → every decision logged with a stated error rate.
+
+**aKriti:**
+- Reproducibility means *same verdict on a published claim* (text + integer boxes + canonical reading order, checked by a pinned integer verifier on a pinned raster). It does **not** mean identical extraction across machines. The verifier is never tiered by device.
+- Recognition of clean printed Hindi is not the gap. The gap is the evidence layer: a court-scan benchmark, risk-controlled acceptance, legacy fonts, cross-machine verdicts, ODF provenance.
+- First experiment: measure the Hindi tokenizer tax of candidate proposers.
+
+**Vinti:**
+- Reframed from ledger-first to **verifiable, balanced case allocation**: uniform-marginal balanced lottery, logged assignment probabilities, conformal survival effort tiers, martingale audits, integer scorecard.
+- The Corda-notary and Fabric/NBF-first posture (spec §17–18) is superseded by per-court RFC 6962 transparency logs, SCITT statements and peer-court witnesses. NBF stays an optional witness.
+
+**Corrections recorded:**
+- The NCMS model's complexity score uses only accused and witness counts.
+- Development Data Lab data is CC BY-NC-SA 4.0.
+- Delhi/Bengaluru commercial courts already allocate at random.
+- OCR-draft speculative decoding is prior art (HSD).
+
+**Pending, not decided:** a proposed ownership amendment would allow permissively licensed open weights (Apache-2.0, MIT, BSD, OpenMDW-1.1) as bases or teachers, with a per-artifact licence check. Until Devansh accepts it, D002 and the 2026-10-22 note govern, and no teacher output or external engine is approved.
+
+Documentation only: no execution, model selection, benchmark, artifact approval or training.
+
+## 2026-11-10 Research Decision Note: Master Spec, Shruti First, Friends as Measurements
+
+Plan of record: [master spec](master-spec-2026-11.md), with the [constitution draft](constitution-draft.md), [learning ladder](learning-ladder.md) and [brand and friends](brand-and-friends.md). It supersedes the [5 Nov blueprint](akriti-vinti-shruti-blueprint-2026-11.md) where they differ. Evidence is local in `LOCAL_DOCS/claude-finalization-2026-11-01/evidence/` (seven new reports dated 2026-11-10). Planning entries only; nothing was run.
+
+**Decided by Devansh:**
+- Order of work: Shruti (speech-to-text, then text-to-speech, then speech-to-speech) → aKriti → Vinti.
+- Agents may write code, in small teaching commits that Devansh can explain back.
+- Phoolu's job is "is this well-formed?".
+- Vinti's witness character is Pratyaksh.
+- Shruti's logo is "श्रु" + "ti" in purple; the mascot is drawn from his sister.
+
+**Adopted for planning:**
+- The seven friends of each project are seven different measurements or checks. They are combined by gates, an integer scorecard and one risk-controlled threshold, not by a vote.
+- Vinti keeps Corda's ideas (typed states, re-runnable transition rules, required signers, a narrow uniqueness check) and replaces its machinery. The rules ship as one hash-pinned WebAssembly module. A Fabric adapter for the National Blockchain Framework is a first-class deliverable.
+- Vinti scores case files, never people, and has no judge analytics, to stay inside the Supreme Court's draft AI regulations (June 2026, not yet notified).
+- Languages: Python for training, Rust for the shared core and apps, Go for Vinti's log and witness services.
+
+**Still pending, not decided:**
+- Naming convention (kind-and-unit recommended over literal LibreOffice prefixes in Rust and Go).
+- Repository shape.
+- How strict "the owner writes the core" is.
+- Shruti's public name.
+- The ownership amendment. Until accepted, D002 governs.
+
+**Corrections recorded:** see master spec §2.
+
+## 2026-11-11 Research Decision Note: Master Spec v2 After Executed Tests
+
+[Master spec v2](master-spec-2026-11.md) replaces v1. Ten further reports are in `LOCAL_DOCS/claude-finalization-2026-11-01/evidence/`, with runnable code in `.../sim/`. Two designs were executed, not only read about.
+
+**Adopted for planning:**
+- Central idea: an untrusted machine does the heavy work; a small integer check, scoring each unit against its rivals, makes it trustworthy and states what it cannot see.
+- Shruti's objective is correction effort, not error rate.
+- aKriti checks per akshara by margin. Pixel-only checks are tested against the neural check before neural integer kernels are written.
+- Vinti protocol v0.1: the fifteen rules in spec §6.2, found by an executable model that exposed 17 flaws in the earlier design. Witnesses re-run the rules.
+- Vinti allocation: the tilted lottery of spec §6.3. "Exactly 1/n with a cap" is withdrawn as impossible.
+- Vinti storage: the log is the record; SQLite is a rebuildable index.
+- Vinti's first product candidate is a pre-check tool for one advocate.
+
+**Withdrawn:** see spec §12.
+
+**Pending with Devansh:** spec §10, including two new items (pre-check as first deliverable; whether witnesses may see case headers).
+
+Planning entries. Only the items graded "run by us" in spec §0 were executed, and those on synthetic or toy inputs.
+
+## 2026-11-11 Decision Note: Own Implementation, Separate Repositories, Stage 0 Done
+
+- **Own implementation (Devansh, restated):** everything shipped is our own code. Open weights may be declared starting material. Other projects are baselines in experiments only. Audited cryptography, standards, compilers and Unicode data are borrowed on purpose. See constitution Art. 20 and the [build plan](build-plan.md) §7 for what this costs.
+- **Repositories:** `shruti` and `akriti` public, `vinti` private, and a shared core repository `lipi`. Whether `lipi` is public is still open; the recommendation is public, because a verdict others cannot re-run is not checkable.
+- **Engineering calls are delegated to the agent** (Devansh, 2026-11-11), with every commit explained back before it merges.
+- **Stage 0 is complete** in `~/lipi` on branch `stage-0-workshop`: ten commits, `just check` passing. The constitution's canonical copy now lives there. `docs/constitution-draft.md` here is the draft it was adopted from.
+- **Licence:** `lipi` is MPL-2.0 (its ADR-0003). This repository stays Apache-2.0 until Devansh changes it.
+- The earlier agent-written `crates/lipi-core` draft moved to `LOCAL_DOCS/.../answer-key-crates/`.

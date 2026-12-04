@@ -475,3 +475,25 @@ Static sources from the 2026-10-22 assessment, not runs or adopted artifacts. Pu
 [89] Noise-aware low-precision distillation and package/memory reporting. Source: <https://fluidvoice.com/labs/fluid-speech-mini>. Publisher English measurements, not ours or permission to import teacher outputs.
 
 Use [76]-[79] through EXP-046 through EXP-049. [80]-[89] mainly inform Shruti's acoustic lane; speech results do not establish OCR, stamp, glyph or workflow reliability. This bibliography approves no artifact, architecture, performance or risk guarantee.
+
+## 2026-10-23 Visual Bandwidth and Reward Audit Source
+
+[90] OCRia-1 technical report, October 2026, 37 pages. Source: <https://www.llamaindex.ai/ocria/ocria-1-technical-report.pdf>. The preceding source assessment read the full PDF; this entry is documentation, not reproduction. Relevant sections: Appendix B.3 (training/serving resolution), B.4 (34 reward components including 12 penalties), C (visual-token allocation and projector experiments), D (benchmark protocols and subset/full scores), E (B200 serving stack, draft and quantization), and G (truncation and estimated chart values). Preserve a version/hash before any authorized reproduction; no immutable source snapshot is recorded here.
+
+Apply the engineering ideas through [the Indic visual-bandwidth plan](akriti-indic-visual-bandwidth-and-reward-audit-plan.md), EXP-050 and existing EXP-035/042. Same-raster enlargement and fresh-source rendering are separate controls; proxy probes, a selected benchmark subset and GPU decode speed do not establish Indic accuracy, grounding or local CPU readiness. No outside engine, teacher, labels, verifier or weight artifact is approved.
+
+## 2026-10-23 Memory Lifetime and IO-Aware Execution References
+
+The preceding assessment read the project/mechanism documents for [91] and checked paper abstracts for [92]-[95]. Detailed algorithm review and implementation profiling are future prerequisites, not completed reproductions.
+
+[91] Hatchzip: reverse-order independently decodable units, durable progress and resource reclamation. Sources: <https://xevrion.github.io/hatchzip/> and <https://github.com/xevrion/hatchzip/blob/main/docs/how-it-works.md>. A disk-space/lifetime analogy, not permission to truncate source documents or model artifacts.
+
+[92] FlashAttention: IO-aware exact attention using tiling to reduce GPU memory transfers. Source: <https://arxiv.org/abs/2205.14135>. Memory-hierarchy prior art, not automatic CPU/visual-reader applicability or bitwise parity.
+
+[93] Emformer: memory/history caching for low-latency streaming speech recognition. Source: <https://arxiv.org/abs/2010.10759>. Acoustic prior art; visual context and correct source retention require independent contracts.
+
+[94] T-MAC: lookup-based mixed-precision arithmetic for low-bit CPU LLM inference. Source: <https://arxiv.org/abs/2407.00088>. Explore fixed-representation packed execution only after profiling; shapes, scratch/table overhead and actual end-to-end cost matter.
+
+[95] Folding Attention: memory/power optimization targeting projection/feed-forward costs in a streaming-ASR setting. Source: <https://arxiv.org/abs/2309.07988>. A reason to measure the real bottleneck, not a universal attention or architecture prescription.
+
+Apply through [the memory-lifetime research plan](akriti-memory-lifetime-and-packed-execution-research-plan.md), EXP-051/052 and Shruti's independent companion plan. No engine, kernel implementation, weights, teachers, labels, verifier or benchmark result is adopted. ASR remains first in Shruti; aKriti remains VLM-first with complementary CPU controls.

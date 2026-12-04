@@ -1,9 +1,23 @@
 # aKriti Research Ledger
 
-**Status:** Living reference, snapshot locked on 2026-05-19  
+**Status:** Living reference; historical snapshot 2026-05-19, research addenda through 2026-10-23  
 **Purpose:** Preserve the research discussion from `LOCAL_DOCS`, provider-native code agent harness chats, and deep-research reports so future work does not re-litigate settled architecture.
 
+## 2026-10-23 Visual Bandwidth and Faithfulness Audit
+
+Reference [90] was assessed from the full technical report and its appendices, not only the supplied research synthesis. Detailed scope and phased work: [Indic Visual Bandwidth and Reward Audit](akriti-indic-visual-bandwidth-and-reward-audit-plan.md).
+
+Adopt the evaluation distinctions: source detail versus visual-token allocation versus final reading; whole-benchmark versus subset scores; reward checks versus reward training; observations versus product authority. Correct the reward count to 34 total components including 12 penalties. Publisher GPU decode throughput is not local CPU evidence, and an interval crossing zero is not proof of quantization equivalence.
+
+Prototype EXP-050 only after a fixed available reader and independent fixtures: low allocation, same-raster enlargement, fresh source render with matched visual tokens where possible, then bounded selective source crops. Reuse EXP-035/042 rather than inventing another retry lane. Keep in-model routing, low-bit execution and diffusion/speculation separate and experimental.
+
+Measure critical Indic errors, candidate omissions, confidently wrong non-escalated regions, structure, review coverage and full gate/render/load/read/reconciliation cost. Preserve uncertain and inferred readings rather than turning them into exact source facts. Real-scan, mixed-script and shifted-source evaluation remain necessary; synthetic mechanics do not establish language coverage.
+
+The external annotation pipeline, outputs and verifiers are not adopted. Document-VLM and complementary CPU controls remain parallel; aKritiDoc retains provenance, not automatic truth. Shruti acoustic verification and ASR-first priorities remain separate. All work here is planned and unrun; no model, training, benchmark, download or performance claim is authorized or delivered.
+
 ## 1. Ledger rules
+
+The dated research additions above and below are planning records; they do not establish implementation or execution.
 
 Each item is classified as:
 - `adopt-now`

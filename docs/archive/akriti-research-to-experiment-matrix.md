@@ -470,3 +470,28 @@ General leaderboard rank is not an experiment input. Every candidate receives id
 All are planned and unrun. Shared weights, arbitrary questions, ordinal heads, distillation and browser packaging are experimental. Acoustic heads are independently evaluated in Shruti; no universal decision model or full CPU OCR stack blocks all VLM work.
 
 Before authorized execution declare data rights, grouped splits, labels/candidates, one changed variable, device/sample/time budgets, risk denominators and stop criteria. ECE/percentage targets are provisional, not approved guarantees. No run, training, download or artifact approval is delivered.
+
+## 2026-10-23 Visual Allocation Control
+
+Reference [90]; detailed conditions, chronological learning/build sequence and stop criteria: [Indic Visual Bandwidth and Reward Audit](akriti-indic-visual-bandwidth-and-reward-audit-plan.md).
+
+| Card | Isolated question / prerequisites | Measurements and gate |
+|---|---|---|
+| EXP-050-indic-visual-bandwidth | Fixed available owned reader and independent source labels; compare low allocation, same-raster enlargement, matched-token fresh source render, then selective original-source crops | Actual visual tokens, critical code-point/grapheme/field errors, structure, missed escalation, risk/coverage and complete cold/warm local cost; require a second independent source slice before promotion |
+
+Reuse EXP-035 for the bounded reread policy, EXP-042 for candidate recovery and EXP-036/048 for separate calibration. EXP-043 in-model token routing is not the same treatment. Proposed mechanics pilot: at most 12 pages, 48 full-page passes plus 12 crop rereads, one declared device and 30 minutes; a device memory ceiling and separate execution approval are required. Stop and report partial results at the first cap. No training or download is included.
+
+The card is planned and unrun. Fixed raster scans cannot acquire new source detail by interpolation. A larger requested render must actually change the reader's effective visual allocation. Do not change checkpoint, vocabulary, precision and selection policy together or infer final quality from probe scores. Keep VLM and complementary CPU tracks parallel; no architecture, artifact or benchmark claim is selected.
+
+## 2026-10-23 Memory Lifetime and Packed Execution Controls
+
+References [91]-[95]; detailed boundaries and phased work: [Memory Lifetime and Packed Execution](akriti-memory-lifetime-and-packed-execution-research-plan.md).
+
+| Card | Isolated question / prerequisites | Required evidence |
+|---|---|---|
+| EXP-051-visual-buffer-lifetime | Fixed available reader, precision, source context and visual budget; reuse one profiled temporary/copy | Critical Indic/field/structure/geometry parity, startup/steady peak simultaneous memory, regeneration/cancellation and complete p95 cost |
+| EXP-052-packed-tile-execution | Measured expansion/traffic bottleneck; same quantized weights/scales/shapes with changed expansion/operator policy | Numerical/source fidelity, packed plus metadata/expanded/scratch/table bytes, cold/warm operator and end-to-end latency |
+
+EXP-050 still changes visual allocation; EXP-051 does not. Source recovery stays EXP-035/042, and in-model deferral stays EXP-043. Original source documents and model artifacts are immutable; reclaim only eligible derived buffers after their last consumer completes. Durable recovery, buffer reuse and product edit permission remain different events.
+
+All cards are planned and unrun. Proposed mechanics cap: 12 pages, one device, 30 minutes per condition and a declared memory ceiling, subject to separate approval. No training/download is included. A second independent source slice, predefined accuracy/critical-error/latency margins and full device accounting are needed before promotion; no kernel, model or new architecture is required for first delivery.
