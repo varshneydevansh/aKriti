@@ -1,6 +1,6 @@
 # Start here
 
-**Date:** 2026-12-01. **Status:** active. One page. Everything else is detail behind it.
+**Date:** 2026-12-07. **Status:** active. One page. Everything else is detail behind it.
 
 ## The motto
 
@@ -39,7 +39,7 @@ The projects apply that idea to sound, to paper, to flatmate agreements, and to 
 Changed 2026-12-03: Build **`aKriti` first** (alongside `lipi-core`) so Devansh learns VLM/LLM engineering deeply on real documents before building `Shruti` (voice). **DOKEY** and cross-device **Bolio** dictation are parked for now; **Vinti** remains parked until both engines exist.
 
 1. **Shared core (`lipi`):** exact bytes, 22-script aksharas, hashes, receipts, and Ed25519 signatures.
-2. **aKriti (VLM + Kriti, active focus):** server-first **`Gemma 4 26B-A4B`** (Apache-2.0, 550M ViT, 256K `p-RoPE` context, ~3.8B active) + coarse-to-fine foveated crops & `Lens-0` `V⁰` pixel masks + `System-One Jev` router + deterministic Tier 1–2 restoration + ChatGPT/`datalab.to`-style Workbench UI.
+2. **aKriti (VLM + Kriti, active focus):** committed primary backbone **`Qwen4-35B-A3B`** (Apache-2.0, ~3B active MoE + 20.5B CPU-mmapped n-gram table, 1M context, local via ISTA-DASLab GSQ-RCO GGUFs or Magnitude NVMe streaming) + checker-steered foveated crops + Zone 1 `lipi-core` integer checker (`Pramana` / `score_bp`) & deterministic Tier 1–2 restoration + browser Workbench UI.
 3. **Shruti (Bolio):** streaming Indic/Hinglish dictation + 15-min personal LoRA (Lane 2A) first, then 7.5 Hz full-duplex (Lane 2B) once `aKriti` is running.
 4. **DOKEY & Vinti (parked):** DOKEY (flatmate agreements) and Vinti (court notary network) resume on top of `lipi` + `aKriti` + `Shruti`.
 
@@ -55,7 +55,7 @@ Changed 2026-12-03: Build **`aKriti` first** (alongside `lipi-core`) so Devansh 
 - Nothing of ours is measured in the field. Four small tests ran on synthetic inputs.
 - Three Vinti designs were run as models. The court model overstated its gains, and the design was corrected.
 - No user of any product has been asked yet.
-- Architecture docs were cross-validated and reconciled on 2026-12-03 (`aKriti`-first focus, `Gemma 4 26B-A4B` primary base) before starting Stage 1 code.
+- Architecture docs were cross-validated and locked on 2026-12-07 (`aKriti`-first focus, `Qwen4-35B-A3B` primary backbone, open weights only with minimal dependencies, `lipi` aligned to Apache-2.0).
 
 ## Where to read next
 

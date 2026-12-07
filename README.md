@@ -74,9 +74,9 @@ aKriti/
 - Add verification and learning loops from human corrections.
 - Scale from general documents toward specialized deployments in later phases.
 
-## aKriti Ownership Policy
+## Open Weights & Attribution Policy
 
-- Repo-facing docs intentionally avoid naming external systems. External research is inspiration-only; the only external artifact allowed into model lineage is open weights with manifest provenance. Detailed named research notes stay outside the project repo.
+- We build our own core engine, verification, and product UX in Rust, using permissive open weights (`Apache-2.0`, `MIT`, `OpenMDW-1.1`) only where strictly needed—with separate `weights_licence` and `data_licence` hashes recorded in `ModelManifest` and full citations logged in [docs/credits.md](docs/credits.md).
 
 ## Research Reference Index
 

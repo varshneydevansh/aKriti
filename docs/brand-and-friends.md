@@ -27,10 +27,10 @@ Artwork lives in `images/aKriti assets context/`. Shruti's brand file is in the 
 | **Bindu** the Dot | confusable characters, scored as a margin against each rival: ब/व, घ/ध, भ/म, द/ध, त/ट, ि/ी, ं/ँ, 0/O/० ; ordered ink counts | per-akshara candidates with margins |
 | **Mohar** the Stamp | ink that is not text: stamps, seals, signatures over text | stamp overlay; also the "read and checked" seal on an accepted block (it was "verified by Mohar", which could be read as "this stamp is genuine") |
 | **Uljhan** the Fuzzy One | disagreement between sources; what goes to human review | the purple scribble on a doubtful block |
-| **Kriti** the Seer | the checker's score for the draft; the guide's voice | "I spotted something. Wanna take a look?" |
+| **Kriti** the Seer | the Zone 2 reasoning layer & guide's voice (separate from `Pramana` / `score_bp`, the Zone 1 integer checker score) | "I spotted something. Wanna take a look?" |
 | **Phoolu** the Flower | is it well-formed: dates, section numbers, case numbers | format flag on a field |
 
-**How the readings combine:**
+**How the readings combine (`Pramana` / `score_bp`):**
 1. Hard gates first (for example, an upside-down page is fixed before anything is read).
 2. A monotone integer scorecard.
 3. One threshold with a stated error rate.
