@@ -15,6 +15,7 @@ Document workers, LibreOffice/Collabora users, visually impaired users needing v
 
 - **Committed Primary Backbone — `Qwen4-35B-A3B` (Apache-2.0):** ~35B total / ~3B active MoE + 20.5B memory-mapped n-gram table (0 VRAM), 3× Gated DeltaNet + 1× Qwen Sparse Attention, **1M native context**, native vision, and MTP drafter. Runs locally on a 24–32 GB Mac / single GPU via **ISTA-DASLab GSQ-RCO GGUFs** (`IQ2_S` 13.4 GB / `IQ3_XXS` 15.5 GB + `mmproj` 903 MB) or **Magnitude** NVMe-expert streaming (with a measured expert-residency plan hashed in `ModelManifest`). No unnecessary dependencies on third-party AI projects or closed APIs; `Shruti` supplies the speech front end.
 - **Checker-Steered Vision Budget (Foveated + Optical Memory):** Compressed vision tokens (64–100 tokens/page) handle 300-page navigation and low-latency camera scene overview, **never** primary certification. Whenever the `lipi-core` integer checker's margin is low, only that region is re-encoded at higher resolution up to a full-resolution crop (caching frozen ViT embeddings across multi-turn PDF chat).
+- **Owned System-One `<decide>` Jev Head (Apache-2.0, MIT Recipe):** Adopt the `Qwen-Audio-Jev` single-pass `<decide>` head pattern (`Choice` $d\to 64$, `Noul` $d\to 1$, `Score` $d\to 10$ — zero autoregressive prose, quantised directly to `BasisPoints(i32)` advisory `Claim`s for `lipi-core`) on our own `Qwen4-35B-A3B` page crops (stamp/signature/candidate triage) and `Shruti` audio (enrolled-speaker voice-banking consent `Noul`, 160 ms = 7,680-sample @ 48 kHz streaming turn-taking, TTS quality pre-filter). Never ship `Qwen-Audio-3.1-Jev` `CC BY-NC-SA 4.0` weights; reuse only the MIT graft/training recipe.
 - **Zone 2 Proposals → Zone 1 Integer Combinatorial Decoders:** One owned Rust combinatorial decoder family turns Zone 2 floating-point proposals (quantised to `BasisPoints(i32)`) into reproducible Zone 1 structure:
   1. **Reading order (`D²RO`-inspired, unhashed claim):** Zone 2 successor/relative scores → deterministic Rust Tarjan + Kahn topological sort with integer vote ties.
   2. **Pixel ↔ Akshara ↔ Audio alignment (`AksharaAlignment`):** Checker max-plus Viterbi backtrace over columns maps each verified akshara to its `PageRegion` and `SampleRange@48k` for synchronized pixel-to-audio highlighting.
@@ -44,9 +45,9 @@ The deterministic `lipi-core` verifier (including Unicode 18.0 normalization, in
 
 ## R&D Backlog (Deferred — Post-v1)
 Explicitly parked until Stage 1 (`lipi-core` + `aKritiDoc` + local `Qwen4-35B-A3B` verified pipeline) ships and passes the real-scan 60-page eval set:
-- **Cartesia H-Net** byte-level dynamic chunking & **e-means** glyph clustering.
-- **CRAM** Zone 2 float constraint proposer & **MFlashKV** 4 KiB SSD-aligned KV blocks.
-- **BITCOS** / ternary x86 AVX-512 & hardware-specific extreme edge quantization.
+- **Akshara-keyed CPU-`mmap` n-gram memory** (Voltron-1.2 mechanism keyed on `lipi` akshara IDs rather than BPE pairs for future own small Indic Edge models).
+- **Derived SVG redraws** (Unlimited-SVG idea: any generated SVG is a derived artifact, never evidence; all numbers must trace to accepted `lipi-core` claims).
+- **Cartesia H-Net** byte-level dynamic chunking, **e-means** glyph clustering, **CRAM** Zone 2 constraint proposer, **MFlashKV** 4 KiB KV blocks, and **BITCOS**.
 
 ## Beside Cloud OCR
 Cloud Indic OCR services run remotely per page and return unverified strings. aKriti runs on the user's own machine, binds every accepted value to its exact pixel region, and produces a receipt that any other computer can replay bit-for-bit.
